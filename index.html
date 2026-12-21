@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="--accent: #e5e5e5; --block-border: #ffffff; --block-title: #8f98a0; --block-bg-alpha: 0.82;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tosse // Profile</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            steamTeal: '#57cbde',
+            steamGray: '#8f98a0',
+            steamMuted: '#63686d',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent: #e5e5e5;
+      --block-border: #1e1e1e;
+      --block-title: #8f98a0;
+      --block-bg-alpha: 0.78;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #000000;
+      color: #e5e5e5;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222222;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3a3a;
+    }
+
+    /* Modular Block Styling controlled by CSS Variables */
+    .mod-block {
+      background-color: rgba(8, 8, 8, var(--block-bg-alpha));
+      border: 1px solid var(--block-border);
+      border-radius: 2px;
+      position: relative;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mod-block-title {
+      color: var(--block-title);
+    }
+
+    body.transparent-outlines .mod-block {
+      border-color: transparent !important;
+    }
+
+    body.transparent-titles .mod-block-title {
+      color: transparent !important;
+      user-select: none;
+    }
+
+    /* Edit mode visibility controls */
+    .edit-only {
+      display: none !important;
+    }
+    body.edit-mode-on .edit-only {
+      display: flex !important;
+    }
+    body.edit-mode-on .edit-only-block {
+      display: block !important;
+    }
+    .edit-only-block {
+      display: none !important;
+    }
+
+    /* Floating edit toolbar for blocks with hidden title bars */
+    .floating-toolbar {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid #2a2a2a;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+
+    /* Equalizer animation for live activity */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2px;
+      background-color: var(--accent);
+      animation: eqBar 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    /* Accent utilities */
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-border { border-color: var(--accent); }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.z-0{z-index:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-7{margin-bottom:1.75rem}.mt-0\.5{margin-top:0.125rem}.mt-14{margin-top:3.5rem}.mt-1{margin-top:0.25rem}.mr-1{margin-right:0.25rem}.mt-2{margin-top:0.5rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-5{height:1.25rem}.h-\[110px\]{height:110px}.h-full{height:100%}.h-11{height:2.75rem}.h-36{height:9rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-\[320px\]{height:320px}.h-1{height:0.25rem}.h-14{height:3.5rem}.max-h-\[70vh\]{max-height:70vh}.max-h-\[540px\]{max-height:540px}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-7{width:1.75rem}.w-\[110px\]{width:110px}.w-full{width:100%}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-2\/3{width:66.666667%}.min-w-0{min-width:0px}.max-w-\[360px\]{max-width:360px}.max-w-\[960px\]{max-width:960px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-3\.5{gap:0.875rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-l-2{border-left-width:2px}.border-dashed{border-style:dashed}.border-\[\#141414\]{--tw-border-opacity:1;border-color:rgb(20 20 20 / var(--tw-border-opacity, 1))}.border-\[\#161616\]{--tw-border-opacity:1;border-color:rgb(22 22 22 / var(--tw-border-opacity, 1))}.border-\[\#181818\]{--tw-border-opacity:1;border-color:rgb(24 24 24 / var(--tw-border-opacity, 1))}.border-\[\#1a1a1a\]{--tw-border-opacity:1;border-color:rgb(26 26 26 / var(--tw-border-opacity, 1))}.border-\[\#1f1f1f\]{--tw-border-opacity:1;border-color:rgb(31 31 31 / var(--tw-border-opacity, 1))}.border-\[\#222222\]{--tw-border-opacity:1;border-color:rgb(34 34 34 / var(--tw-border-opacity, 1))}.border-\[\#222\]{--tw-border-opacity:1;border-color:rgb(34 34 34 / var(--tw-border-opacity, 1))}.border-\[\#242424\]{--tw-border-opacity:1;border-color:rgb(36 36 36 / var(--tw-border-opacity, 1))}.border-\[\#2a2a2a\]{--tw-border-opacity:1;border-color:rgb(42 42 42 / var(--tw-border-opacity, 1))}.border-\[\#2b2b2b\]{--tw-border-opacity:1;border-color:rgb(43 43 43 / var(--tw-border-opacity, 1))}.border-\[\#2c2c2c\]{--tw-border-opacity:1;border-color:rgb(44 44 44 / var(--tw-border-opacity, 1))}.border-\[\#2e2e2e\]{--tw-border-opacity:1;border-color:rgb(46 46 46 / var(--tw-border-opacity, 1))}.border-\[\#262626\]{--tw-border-opacity:1;border-color:rgb(38 38 38 / var(--tw-border-opacity, 1))}.border-\[\#8f98a0\]{--tw-border-opacity:1;border-color:rgb(143 152 160 / var(--tw-border-opacity, 1))}.bg-\[\#070707\]{--tw-bg-opacity:1;background-color:rgb(7 7 7 / var(--tw-bg-opacity, 1))}.bg-\[\#080808\]{--tw-bg-opacity:1;background-color:rgb(8 8 8 / var(--tw-bg-opacity, 1))}.bg-\[\#0a0a0a\]{--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.bg-\[\#0b0b0b\]{--tw-bg-opacity:1;background-color:rgb(11 11 11 / var(--tw-bg-opacity, 1))}.bg-\[\#0c0c0c\]{--tw-bg-opacity:1;background-color:rgb(12 12 12 / var(--tw-bg-opacity, 1))}.bg-\[\#0d0d0d\]{--tw-bg-opacity:1;background-color:rgb(13 13 13 / var(--tw-bg-opacity, 1))}.bg-\[\#0e0e0e\]{--tw-bg-opacity:1;background-color:rgb(14 14 14 / var(--tw-bg-opacity, 1))}.bg-\[\#121212\]{--tw-bg-opacity:1;background-color:rgb(18 18 18 / var(--tw-bg-opacity, 1))}.bg-\[\#181818\]{--tw-bg-opacity:1;background-color:rgb(24 24 24 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-steamTeal{--tw-bg-opacity:1;background-color:rgb(87 203 222 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#0f0f0f\]{--tw-bg-opacity:1;background-color:rgb(15 15 15 / var(--tw-bg-opacity, 1))}.bg-\[\#141414\]{--tw-bg-opacity:1;background-color:rgb(20 20 20 / var(--tw-bg-opacity, 1))}.bg-\[\#1a1a1a\]{--tw-bg-opacity:1;background-color:rgb(26 26 26 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-2{padding:0.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.pb-10{padding-bottom:2.5rem}.pb-7{padding-bottom:1.75rem}.pt-1{padding-top:0.25rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.pt-2{padding-top:0.5rem}.pl-3\.5{padding-left:0.875rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, system-ui, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-\[9px\]{font-size:9px}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#a3a3a3\]{--tw-text-opacity:1;color:rgb(163 163 163 / var(--tw-text-opacity, 1))}.text-\[\#c9d1d9\]{--tw-text-opacity:1;color:rgb(201 209 217 / var(--tw-text-opacity, 1))}.text-\[\#d4d4d4\]{--tw-text-opacity:1;color:rgb(212 212 212 / var(--tw-text-opacity, 1))}.text-\[\#e11d48\]{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-\[\#e5e5e5\]{--tw-text-opacity:1;color:rgb(229 229 229 / var(--tw-text-opacity, 1))}.text-\[\#eab308\]{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-steamGray{--tw-text-opacity:1;color:rgb(143 152 160 / var(--tw-text-opacity, 1))}.text-steamMuted{--tw-text-opacity:1;color:rgb(99 104 109 / var(--tw-text-opacity, 1))}.text-steamTeal{--tw-text-opacity:1;color:rgb(87 203 222 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#b8b8b8\]{--tw-text-opacity:1;color:rgb(184 184 184 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#444\]{-webkit-text-decoration-color:#444;text-decoration-color:#444}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-white{accent-color:#fff}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-white *::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.selection\:text-black *::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.selection\:bg-white::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:border-\[\#383838\]:hover{--tw-border-opacity:1;border-color:rgb(56 56 56 / var(--tw-border-opacity, 1))}.hover\:border-\[\#444\]:hover{--tw-border-opacity:1;border-color:rgb(68 68 68 / var(--tw-border-opacity, 1))}.hover\:border-\[\#57cbde\]:hover{--tw-border-opacity:1;border-color:rgb(87 203 222 / var(--tw-border-opacity, 1))}.hover\:border-\[\#a855f7\]:hover{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.hover\:border-\[\#e11d48\]:hover{--tw-border-opacity:1;border-color:rgb(225 29 72 / var(--tw-border-opacity, 1))}.hover\:border-\[\#eab308\]:hover{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.hover\:border-steamTeal:hover{--tw-border-opacity:1;border-color:rgb(87 203 222 / var(--tw-border-opacity, 1))}.hover\:border-white:hover{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.hover\:border-\[\#2e2e2e\]:hover{--tw-border-opacity:1;border-color:rgb(46 46 46 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#111111\]:hover{--tw-bg-opacity:1;background-color:rgb(17 17 17 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#151515\]:hover{--tw-bg-opacity:1;background-color:rgb(21 21 21 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#161616\]:hover{--tw-bg-opacity:1;background-color:rgb(22 22 22 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#1a0a0d\]:hover{--tw-bg-opacity:1;background-color:rgb(26 10 13 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#1c1c1c\]:hover{--tw-bg-opacity:1;background-color:rgb(28 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#242424\]:hover{--tw-bg-opacity:1;background-color:rgb(36 36 36 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e5e5e5\]:hover{--tw-bg-opacity:1;background-color:rgb(229 229 229 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#141414\]:hover{--tw-bg-opacity:1;background-color:rgb(20 20 20 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#0e0e0e\]:hover{--tw-bg-opacity:1;background-color:rgb(14 14 14 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#a3a3a3\]:hover{--tw-text-opacity:1;color:rgb(163 163 163 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#e11d48\]:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.focus\:border-\[\#555\]:focus{--tw-border-opacity:1;border-color:rgb(85 85 85 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-25:disabled{opacity:0.25}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:decoration-white{-webkit-text-decoration-color:#fff;text-decoration-color:#fff}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:h-\[400px\]{height:400px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-12{padding-top:3rem}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[26px\]{font-size:26px}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="bg-black text-[#e5e5e5] antialiased selection:bg-white selection:text-black">
+
+  <!-- Background Media Layer (Image / GIF / Video Wallpaper) -->
+  <div id="bgMediaContainer" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <img id="bgMediaImg" src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/788a7d86-8efd-4d18-874e-2c64cd7d80b7" alt="" class="w-full h-full object-cover">
+    <video id="bgMediaVideo" autoplay="" loop="" muted="" playsinline="" class="w-full h-full object-cover hidden"></video>
+    <div id="bgMediaOverlay" class="absolute inset-0 bg-black" style="opacity: 0.26;"></div>
+  </div>
+
+  <!-- Full-Screen Animated Background Effect Canvas -->
+  <canvas id="bgEffectCanvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full" width="2382" height="1331"></canvas>
+
+  <!-- Main Centered Container -->
+  <div class="relative z-10 max-w-[960px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
+
+    <!-- ==================== PROFILE HEADER ==================== -->
+    <header class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-7 mb-7 border-b border-[#161616]">
+      <!-- Sharp Square 110x110 Avatar -->
+      <div class="relative shrink-0 w-[110px] h-[110px] bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden group">
+        <img id="headerAvatarImg" src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/64ffc3dc-e1ce-4aac-9f43-2089125d81e3" alt="Avatar" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('headerAvatarFallback').classList.remove('hidden');">
+        <canvas id="headerAvatarFallback" width="110" height="110" class="w-full h-full block hidden"></canvas>
+        <!-- Quick Edit Overlay (only in Edit Mode) -->
+        <button type="button" onclick="openCustomizeDrawer()" class="edit-only absolute inset-0 bg-black/75 items-center justify-center text-[10px] font-mono uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition cursor-pointer">
+          Change
+        </button>
+      </div>
+
+      <!-- Profile Identity & Bio -->
+      <div class="flex-1 min-w-0 space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 id="headerUsername" class="text-2xl sm:text-[26px] font-normal tracking-tight text-white leading-none">Tosse</h1>
+
+          <!-- Header Handle Pill (Multi-Platform) -->
+          <button id="headerHandleBtn" type="button" onclick="handleHeaderPillClick()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0b0b0b] hover:bg-[#151515] border border-[#222222] hover:border-[#383838] rounded-[2px] text-[11px] font-mono text-[#c9d1d9] transition cursor-pointer">
+            <span id="headerHandleIcon" class="w-3.5 h-3.5 flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.35 2.21a2.84 2.84 0 0 1 1.61-.5c.09 0 .18.01.26.02l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.44c.01.08.02.15.02.23a2.84 2.84 0 0 1-5.64.48L2.2 14.5A10 10 0 1 0 12 2zm-3.7 13.73a2.14 2.14 0 1 0 2.14-2.14c-.08 0-.16.01-.24.02l1.24.51a1.57 1.57 0 1 1-1.21 2.9l-1.26-.52a2.12 2.12 0 0 0-.67-.77zm7.14-6.43a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.89-1.89z"></path></svg></span>
+            <span id="headerHandleText">Tosse</span>
+            <span id="headerHandleArrow" class="text-[10px] text-steamGray">↗</span>
+          </button>
+        </div>
+
+        <!-- Optional Flag & Location Row (Hides cleanly when disabled) -->
+        <div id="headerLocationRow" class="flex items-center gap-1.5 text-xs text-steamGray hidden">
+          <span id="headerFlag" class="text-sm leading-none">🇺🇸</span>
+          <span id="headerLocation">United States</span>
+        </div>
+
+        <!-- Bio Line -->
+        <p id="headerBio" class="text-xs sm:text-[13px] text-[#a3a3a3] leading-relaxed max-w-xl"></p>
+      </div>
+    </header>
+
+    <!-- ==================== TWO-COLUMN MODULAR GRID ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (Main Showcases - 8 cols on desktop) -->
+      <main class="lg:col-span-8 space-y-5 min-w-0">
+        <div id="leftColumnContainer" class="space-y-5">
+          <section class="mod-block overflow-hidden">
+            
+        <div class="edit-only floating-toolbar items-center gap-1">
+          <button type="button" onclick="moveBlock('left', 0, -1)" disabled="" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('left', 0, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('left', 'blk_qln8t8s')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('left', 'blk_qln8t8s')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('left', 'blk_qln8t8s')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+            <div class="p-4">
+              <blockquote class="border-l-2 accent-border pl-3.5 py-0.5">
+                <p class="text-xs sm:text-[13px] italic text-[#d4d4d4] leading-relaxed">"Preoccupied with a single leaf, you won’t see the tree."</p>
+                <footer class="text-[10px] font-mono uppercase tracking-wider text-steamMuted mt-2">— Vagabond</footer>
+              </blockquote>
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="edit-only floating-toolbar items-center gap-1">
+          <button type="button" onclick="moveBlock('left', 1, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('left', 1, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('left', 'blk_artwork_1')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('left', 'blk_artwork_1')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('left', 'blk_artwork_1')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+            <div class="relative bg-black">
+              <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/e755b459-0f9c-48ad-8d8e-beb4af052106" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
+              
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="edit-only floating-toolbar items-center gap-1">
+          <button type="button" onclick="moveBlock('left', 2, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('left', 2, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('left', 'blk_r1elr00')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('left', 'blk_r1elr00')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('left', 'blk_r1elr00')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+            <div class="relative bg-black">
+              <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/3a78c55f-d431-4346-8cc4-bc15bf65aed5" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
+              
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#161616]">
+          <h2 class="mod-block-title text-xs font-mono uppercase tracking-wider truncate">Now Playing</h2>
+          
+        <div class="edit-only items-center gap-1">
+          <button type="button" onclick="moveBlock('left', 3, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('left', 3, 1)" disabled="" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('left', 'blk_28efa7v')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('left', 'blk_28efa7v')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('left', 'blk_28efa7v')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+        </div>
+      
+            <div class="p-4 flex items-center gap-3.5 cursor-pointer hover:bg-[#0e0e0e] transition" onclick="window.open('https://open.spotify.com/', '_blank', 'noopener,noreferrer')">
+              <div class="w-14 h-14 bg-[#0f0f0f] border border-[#242424] flex items-center justify-center text-lg shrink-0">♫</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">Pinned Track</div>
+                <div class="text-xs font-medium text-white truncate mt-0.5">Sextape</div>
+                <div class="text-[11px] text-steamGray truncate">Deftones</div>
+                <div class="mt-2 h-1 w-full bg-[#1a1a1a] overflow-hidden rounded-full">
+                  <div class="h-full w-2/3 accent-bg"></div>
+                </div>
+              </div>
+              <span class="text-xs text-steamGray shrink-0">↗</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Add Block Button (Edit Mode Only) -->
+        <button type="button" onclick="openBlockPicker('left')" class="edit-only w-full py-3 items-center justify-center gap-2 bg-[#070707] hover:bg-[#111111] border border-dashed border-[#2a2a2a] hover:border-[#444] text-xs font-mono text-steamGray hover:text-white rounded-[2px] transition cursor-pointer">
+          <span>+ Add Block to Left Column</span>
+        </button>
+      </main>
+
+      <!-- RIGHT SIDEBAR (Connections, Activity, Links - 4 cols on desktop) -->
+      <aside class="lg:col-span-4 space-y-5 min-w-0">
+        <!-- Online Status Strip -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-steamTeal" style="background-color: rgb(87, 203, 222);"></span>
+            <span id="statusText" class="text-sm font-normal text-steamTeal" style="color: rgb(87, 203, 222);">Currently Online</span>
+          </div>
+          <span id="statusSub" class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">ACTIVE</span>
+        </div>
+
+        <div id="rightColumnContainer" class="space-y-5">
+          <section class="mod-block overflow-hidden">
+            
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#161616]">
+          <h2 class="mod-block-title text-xs font-mono uppercase tracking-wider truncate">Connections</h2>
+          
+        <div class="edit-only items-center gap-1">
+          <button type="button" onclick="moveBlock('right', 0, -1)" disabled="" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('right', 0, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('right', 'blk_conn_1')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('right', 'blk_conn_1')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('right', 'blk_conn_1')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+        </div>
+      
+            <div class="p-4 space-y-3">
+              <div class="space-y-2">
+            <div class="group flex items-start justify-between gap-2 p-2.5 bg-[#0a0a0a] hover:bg-[#111111] border border-[#1a1a1a] hover:border-[#2e2e2e] rounded-[2px] transition">
+              <div onclick="window.open('https://steamcommunity.com/', '_blank', 'noopener,noreferrer')" class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <div class="w-7 h-7 rounded-[2px] bg-[#141414] border border-[#242424] flex items-center justify-center text-[#d4d4d4] shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.35 2.21a2.84 2.84 0 0 1 1.61-.5c.09 0 .18.01.26.02l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.44c.01.08.02.15.02.23a2.84 2.84 0 0 1-5.64.48L2.2 14.5A10 10 0 1 0 12 2zm-3.7 13.73a2.14 2.14 0 1 0 2.14-2.14c-.08 0-.16.01-.24.02l1.24.51a1.57 1.57 0 1 1-1.21 2.9l-1.26-.52a2.12 2.12 0 0 0-.67-.77zm7.14-6.43a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.89-1.89z"></path></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-white">
+                    <span class="truncate underline decoration-[#444] underline-offset-2 group-hover:decoration-white">Rain</span>
+                    <span class="text-[11px] text-steamGray group-hover:text-white leading-none">↗</span>
+                  </div>
+                  <div class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">Member since Nov 28, 2014</div>
+                  <div class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">59 Games • 0 items • 296 items</div>
+                </div>
+              </div>
+              <div class="edit-only items-center gap-1 shrink-0">
+                <button type="button" onclick="openConnectionModal('right', 'blk_conn_1', 'c_steam')" class="p-1 text-[10px] text-steamGray hover:text-white cursor-pointer" title="Edit">✎</button>
+                <button type="button" onclick="removeConnection('right', 'blk_conn_1', 'c_steam')" class="p-1 text-[10px] text-steamGray hover:text-[#e11d48] cursor-pointer" title="Delete">×</button>
+              </div>
+            </div>
+          
+            <div class="group flex items-start justify-between gap-2 p-2.5 bg-[#0a0a0a] hover:bg-[#111111] border border-[#1a1a1a] hover:border-[#2e2e2e] rounded-[2px] transition">
+              <div onclick="window.open('https://play.xbox.com/user/Purpanurp', '_blank', 'noopener,noreferrer')" class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <div class="w-7 h-7 rounded-[2px] bg-[#141414] border border-[#242424] flex items-center justify-center text-[#d4d4d4] shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.83 3.72a8.26 8.26 0 0 1 2.9 10.61c-.54-2.14-2.28-4.7-4.7-6.86 1.25-1.5 2.04-2.76 1.8-3.75zM12 3.72a8.2 8.2 0 0 1 3.76.91c-.78.66-2.06 1.88-3.76 3.55-1.7-1.67-2.98-2.89-3.76-3.55A8.2 8.2 0 0 1 12 3.72zM7.17 5.72c-.24.99.55 2.25 1.8 3.75-2.42 2.16-4.16 4.72-4.7 6.86a8.26 8.26 0 0 1 2.9-10.61zm4.83 14.56a8.22 8.22 0 0 1-5.8-2.39c.88-1.86 2.86-4.27 5.8-6.46 2.94 2.19 4.92 4.6 5.8 6.46a8.22 8.22 0 0 1-5.8 2.39z"></path></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-white">
+                    <span class="truncate underline decoration-[#444] underline-offset-2 group-hover:decoration-white">Purpanurp</span>
+                    <span class="text-[11px] text-steamGray group-hover:text-white leading-none">↗</span>
+                  </div>
+                  <div class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">Member since Feb 12, 2016</div>
+                  <div class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap"><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[#8f98a0] text-[9px] font-sans font-bold leading-none text-[#e5e5e5] mr-1 shrink-0" title="Gamerscore">G</span> 154,301</div>
+                </div>
+              </div>
+              <div class="edit-only items-center gap-1 shrink-0">
+                <button type="button" onclick="openConnectionModal('right', 'blk_conn_1', 'c_xbox')" class="p-1 text-[10px] text-steamGray hover:text-white cursor-pointer" title="Edit">✎</button>
+                <button type="button" onclick="removeConnection('right', 'blk_conn_1', 'c_xbox')" class="p-1 text-[10px] text-steamGray hover:text-[#e11d48] cursor-pointer" title="Delete">×</button>
+              </div>
+            </div>
+          </div>
+              <button type="button" onclick="openConnectionModal('right', 'blk_conn_1', null)" class="edit-only w-full py-1.5 items-center justify-center gap-1 bg-[#0b0b0b] hover:bg-[#141414] border border-dashed border-[#262626] text-[11px] font-mono text-steamGray hover:text-white rounded-[2px] cursor-pointer">
+                + Add Connection
+              </button>
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="edit-only floating-toolbar items-center gap-1">
+          <button type="button" onclick="moveBlock('right', 1, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('right', 1, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('right', 'blk_sq_1')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('right', 'blk_sq_1')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('right', 'blk_sq_1')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+            <div class="bg-black">
+              <div class="w-full aspect-square overflow-hidden bg-black ">
+                <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/716c234b-ee29-409d-97c7-a9b6f4a0e39c" alt="Square Showcase" class="w-full h-full object-cover block">
+              </div>
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#161616]">
+          <h2 class="mod-block-title text-xs font-mono uppercase tracking-wider truncate">Local Time</h2>
+          
+        <div class="edit-only items-center gap-1">
+          <button type="button" onclick="moveBlock('right', 2, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('right', 2, 1)" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('right', 'blk_7ctapit')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('right', 'blk_7ctapit')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('right', 'blk_7ctapit')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+        </div>
+      
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div data-live-clock="12" class="text-xl sm:text-2xl font-mono tracking-tight text-white leading-none">03:30:43 PM</div>
+                <div data-live-date="" class="text-[11px] font-mono text-steamMuted mt-1.5">Mon, Dec 21, 2026</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-mono uppercase tracking-widest accent-text">CST // US</div>
+                <div class="text-[10px] font-mono text-steamMuted mt-0.5">SYNCED</div>
+              </div>
+            </div>
+          </section>
+        
+          <section class="mod-block overflow-hidden">
+            
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#161616]">
+          <h2 class="mod-block-title text-xs font-mono uppercase tracking-wider truncate">PC Specs</h2>
+          
+        <div class="edit-only items-center gap-1">
+          <button type="button" onclick="moveBlock('right', 3, -1)" title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('right', 3, 1)" disabled="" title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('right', 'blk_mquk0ul')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('right', 'blk_mquk0ul')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('right', 'blk_mquk0ul')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      
+        </div>
+      
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">GPU</div>
+            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="RTX 5070">RTX 5070</div>
+          </div>
+        
+          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">CPU</div>
+            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="Ryzen 5 7600">Ryzen 5 7600</div>
+          </div>
+        
+          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">RAM</div>
+            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="32GB DDR5">32GB DDR5</div>
+          </div>
+        
+          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">Monitor</div>
+            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="1440p 240Hz LCD">1440p 240Hz LCD</div>
+          </div>
+        </div>
+          </section>
+        </div>
+
+        <!-- Add Block Button (Edit Mode Only) -->
+        <button type="button" onclick="openBlockPicker('right')" class="edit-only w-full py-3 items-center justify-center gap-2 bg-[#070707] hover:bg-[#111111] border border-dashed border-[#2a2a2a] hover:border-[#444] text-xs font-mono text-steamGray hover:text-white rounded-[2px] transition cursor-pointer">
+          <span>+ Add Block to Sidebar</span>
+        </button>
+      </aside>
+
+    </div>
+
+    <!-- ==================== FULL-WIDTH FOOTER (HIDDEN CONTROLS) ==================== -->
+    <footer class="mt-14 pt-6 border-t border-[#141414] flex items-center justify-between text-[11px] font-mono text-steamMuted select-none">
+      <!-- Hidden Edit Mode Toggle -->
+      <button id="footerEditToggle" type="button" onclick="toggleEditMode()" title="Toggle Edit Mode" class="hover:text-[#a3a3a3] transition cursor-pointer tracking-wide text-[#a3a3a3]">
+        tosse.dev
+      </button>
+
+      <!-- Hidden Customize Drawer Trigger -->
+      <button id="footerCustomizeBtn" type="button" onclick="openCustomizeDrawer()" title="Open Customize Drawer" class="hover:text-[#a3a3a3] transition cursor-pointer tracking-widest uppercase">
+        MONOCHROME // 2026
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- ==================== CUSTOMIZE SLIDE-OVER DRAWER ==================== -->
+  <div id="drawerBackdrop" onclick="closeCustomizeDrawer()" class="fixed inset-0 bg-black/75 z-40 transition-opacity duration-200 opacity-0 pointer-events-none"></div>
+  <aside id="customizeDrawer" class="fixed top-0 right-0 h-full w-full max-w-[360px] bg-[#070707] border-l border-[#1f1f1f] z-50 transform transition-transform duration-200 flex flex-col translate-x-full">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[#181818]">
+      <div>
+        <h2 class="text-xs font-mono uppercase tracking-widest text-white">Customize Profile</h2>
+        <p class="text-[11px] text-steamMuted mt-0.5">Changes auto-save in your browser</p>
+      </div>
+      <button type="button" onclick="closeCustomizeDrawer()" class="p-1.5 text-steamGray hover:text-white cursor-pointer text-sm">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+
+      <!-- Profile Identity -->
+      <section class="space-y-3">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Profile Header</div>
+
+        <div>
+          <label class="block text-[11px] text-steamGray mb-1">Display Name</label>
+          <input id="inputUsername" type="text" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px] focus:border-[#555] focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-steamGray mb-1">Bio</label>
+          <textarea id="inputBio" rows="2" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px] focus:border-[#555] focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- Flag & Location Toggle -->
+        <div class="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-[2px] space-y-2.5">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-xs text-white">Show Flag &amp; Location</span>
+            <input id="toggleShowLocation" type="checkbox" class="accent-white cursor-pointer">
+          </label>
+          <div id="locationControlsWrap" class="space-y-2 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-steamMuted mb-1">Flag</label>
+                <select id="selectFlag" class="w-full px-2 py-1 bg-black border border-[#242424] text-xs text-white rounded-[2px]">
+                  <option value="🇺🇸">🇺🇸 US</option>
+                  <option value="🇨🇦">🇨🇦 Canada</option>
+                  <option value="🇬🇧">🇬🇧 UK</option>
+                  <option value="🇯🇵">🇯🇵 Japan</option>
+                  <option value="🇩🇪">🇩🇪 Germany</option>
+                  <option value="🇫🇷">🇫🇷 France</option>
+                  <option value="🇦🇺">🇦🇺 Australia</option>
+                  <option value="🇰🇷">🇰🇷 Korea</option>
+                  <option value="🇧🇷">🇧🇷 Brazil</option>
+                  <option value="custom">Custom Emoji...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-steamMuted mb-1">Location Text</label>
+                <input id="inputLocation" type="text" class="w-full px-2 py-1 bg-black border border-[#242424] text-xs text-white rounded-[2px]">
+              </div>
+            </div>
+            <div id="customFlagWrap" class="hidden">
+              <label class="block text-[10px] text-steamMuted mb-1">Custom Flag / Emoji</label>
+              <input id="inputCustomFlag" type="text" placeholder="e.g. 🏴‍☠️ or 🌙" class="w-full px-2 py-1 bg-black border border-[#242424] text-xs text-white rounded-[2px]">
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Handle Pill -->
+        <div class="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-[2px] space-y-2">
+          <div class="text-xs text-white font-medium">Header Handle Pill</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-steamMuted mb-1">Platform</label>
+              <select id="selectHandlePlatform" class="w-full px-2 py-1 bg-black border border-[#242424] text-xs text-white rounded-[2px]">
+                <option value="discord">Discord</option>
+                <option value="steam">Steam</option>
+                <option value="github">GitHub</option>
+                <option value="youtube">YouTube</option>
+                <option value="twitter">X / Twitter</option>
+                <option value="twitch">Twitch</option>
+                <option value="spotify">Spotify</option>
+                <option value="instagram">Instagram</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-steamMuted mb-1">Handle Text</label>
+              <input id="inputHandle" type="text" class="w-full px-2 py-1 bg-black border border-[#242424] text-xs text-white rounded-[2px]">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] text-steamMuted mb-1">Optional URL (blank = click to copy)</label>
+            <input id="inputHandleUrl" type="text" placeholder="https://..." class="w-full px-2 py-1 bg-black border border-[#242424] text-[11px] text-white rounded-[2px]">
+          </div>
+        </div>
+
+        <!-- Avatar Upload / URL -->
+        <div class="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-[2px] space-y-2">
+          <div class="text-xs text-white font-medium">Avatar (110x110 Square)</div>
+          <div class="flex gap-1.5">
+            <input id="url-avatar" type="text" placeholder="URL or filename (e.g. avatar.gif)..." class="flex-1 min-w-0 px-2.5 py-1 bg-black border border-[#242424] text-[11px] text-white focus:border-[#555] focus:outline-none">
+            <button type="button" onclick="applyAvatarUrl()" class="px-2.5 py-1 bg-[#181818] hover:bg-[#242424] border border-[#2e2e2e] text-[11px] text-white cursor-pointer">Set</button>
+          </div>
+          <label class="block text-center py-1.5 bg-[#0e0e0e] hover:bg-[#161616] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer transition">
+            Upload Local GIF / Image
+            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarFile(event)">
+          </label>
+        </div>
+      </section>
+
+      <!-- Accent & Status -->
+      <section class="space-y-3 pt-4 border-t border-[#181818]">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Accent &amp; Status</div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="setAccent('crimson')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-[#e11d48] text-[10px] font-mono text-white rounded-[2px] cursor-pointer">Crimson</button>
+          <button type="button" onclick="setAccent('teal')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-[#57cbde] text-[10px] font-mono text-white rounded-[2px] cursor-pointer">Teal</button>
+          <button type="button" onclick="setAccent('violet')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-[#a855f7] text-[10px] font-mono text-white rounded-[2px] cursor-pointer">Violet</button>
+          <button type="button" onclick="setAccent('ink')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-white text-[10px] font-mono text-white rounded-[2px] cursor-pointer">Ink</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setOnlineStatus('online')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-steamTeal text-[11px] text-steamTeal rounded-[2px] cursor-pointer">Online</button>
+          <button type="button" onclick="setOnlineStatus('dnd')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-[#e11d48] text-[11px] text-[#e11d48] rounded-[2px] cursor-pointer">DND</button>
+          <button type="button" onclick="setOnlineStatus('idle')" class="py-1.5 bg-[#0c0c0c] border border-[#242424] hover:border-[#eab308] text-[11px] text-[#eab308] rounded-[2px] cursor-pointer">Away</button>
+        </div>
+      </section>
+
+      <!-- Animated Background Effects -->
+      <section class="space-y-3 pt-4 border-t border-[#181818]">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Background Effect</div>
+        <select id="selectBgEffect" class="w-full px-2.5 py-2 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+          <option value="particles">White Particles</option>
+          <option value="rain">Falling Rain</option>
+          <option value="embers">Rising Embers</option>
+          <option value="constellation">Constellation Web</option>
+          <option value="matrix">Matrix Rain</option>
+          <option value="starfield">Starfield Drift</option>
+          <option value="snow">Snowfall</option>
+          <option value="none">None (Off)</option>
+        </select>
+      </section>
+
+      <!-- Background Media (Wallpaper / GIF / Video) -->
+      <section class="space-y-3 pt-4 border-t border-[#181818]">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Background Media</span>
+          <button type="button" onclick="clearBgMedia()" class="text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">Clear</button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="inputBgMediaUrl" type="text" placeholder="URL or filename (e.g. bg.mp4)..." class="flex-1 min-w-0 px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-[11px] text-white focus:border-[#555] focus:outline-none rounded-[2px]">
+          <button type="button" onclick="applyBgMediaUrl()" class="px-2.5 py-1.5 bg-[#181818] hover:bg-[#242424] border border-[#2e2e2e] text-[11px] text-white rounded-[2px] cursor-pointer">Set</button>
+        </div>
+        <label class="block text-center py-1.5 bg-[#0e0e0e] hover:bg-[#161616] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer transition">
+          Upload Image / GIF / MP4 Video
+          <input type="file" accept="image/*,video/mp4,video/webm" class="hidden" onchange="handleBgMediaFile(event)">
+        </label>
+        <div class="space-y-2 pt-1">
+          <div>
+            <div class="flex justify-between text-[10px] font-mono text-steamMuted mb-1">
+              <span>Dim Overlay</span><span id="bgDimVal">26%</span>
+            </div>
+            <input id="sliderBgDim" type="range" min="0" max="95" value="65" class="w-full accent-white cursor-pointer">
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-mono text-steamMuted mb-1">
+              <span>Background Blur</span><span id="bgBlurVal">20px</span>
+            </div>
+            <input id="sliderBgBlur" type="range" min="0" max="20" value="0" class="w-full accent-white cursor-pointer">
+          </div>
+        </div>
+      </section>
+
+      <!-- Block Styling (Outlines, Titles, Opacity) -->
+      <section class="space-y-3 pt-4 border-t border-[#181818]">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Block Styling</div>
+
+        <div class="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-[2px] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-white">Outline Color</span>
+            <input id="inputBlockBorderColor" type="color" value="#1e1e1e" class="w-7 h-5 bg-transparent border-0 cursor-pointer">
+          </div>
+          <label class="flex items-center justify-between cursor-pointer text-[11px] text-steamGray">
+            <span>Transparent Outlines</span>
+            <input id="toggleTransparentOutlines" type="checkbox" class="accent-white cursor-pointer">
+          </label>
+        </div>
+
+        <div class="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-[2px] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-white">Title Color</span>
+            <input id="inputBlockTitleColor" type="color" value="#8f98a0" class="w-7 h-5 bg-transparent border-0 cursor-pointer">
+          </div>
+          <label class="flex items-center justify-between cursor-pointer text-[11px] text-steamGray">
+            <span>Transparent / Hide Titles</span>
+            <input id="toggleTransparentTitles" type="checkbox" class="accent-white cursor-pointer">
+          </label>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10px] font-mono text-steamMuted mb-1">
+            <span>Block Background Opacity</span><span id="blockOpacityVal">82%</span>
+          </div>
+          <input id="sliderBlockOpacity" type="range" min="0" max="100" value="78" class="w-full accent-white cursor-pointer">
+        </div>
+      </section>
+
+      <!-- Quick Add Blocks -->
+      <section class="space-y-2.5 pt-4 border-t border-[#181818]">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Quick Add Block</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeCustomizeDrawer(); openBlockPicker('left');" class="px-2.5 py-2 bg-[#0c0c0c] hover:bg-[#151515] border border-[#222] text-[11px] text-white rounded-[2px] cursor-pointer">+ Left Column</button>
+          <button type="button" onclick="closeCustomizeDrawer(); openBlockPicker('right');" class="px-2.5 py-2 bg-[#0c0c0c] hover:bg-[#151515] border border-[#222] text-[11px] text-white rounded-[2px] cursor-pointer">+ Right Sidebar</button>
+        </div>
+      </section>
+
+      <!-- Export Ready-to-Upload HTML for GitHub Pages -->
+      <section class="space-y-2.5 pt-4 border-t border-[#181818]">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-steamMuted">Publish to GitHub Pages</div>
+        <p class="text-[11px] text-steamMuted leading-relaxed">
+          Downloads a finished <span class="text-[#d4d4d4] font-mono">index.html</span> with your current blocks, theme, and links baked in—and Edit Mode turned OFF for visitors.
+        </p>
+        <button type="button" onclick="exportForGitHub()" class="w-full py-2.5 bg-white hover:bg-[#e5e5e5] text-black text-xs font-mono font-medium uppercase tracking-wider rounded-[2px] transition cursor-pointer">
+          Download index.html for GitHub
+        </button>
+      </section>
+
+      <!-- Reset Layout -->
+      <section class="pt-4 border-t border-[#181818]">
+        <button type="button" onclick="resetToDefault()" class="w-full py-2 bg-[#0c0c0c] hover:bg-[#1a0a0d] border border-[#242424] hover:border-[#e11d48] text-[11px] font-mono text-steamGray hover:text-white rounded-[2px] transition cursor-pointer">
+          Reset Everything to Default
+        </button>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- ==================== BLOCK PICKER MODAL ==================== -->
+  <div id="blockPickerModal" class="fixed inset-0 bg-black/80 z-50 items-center justify-center p-4 hidden">
+    <div class="w-full max-w-md bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1a1a1a]">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-white">Add Modular Block</h3>
+        <button type="button" onclick="closeBlockPicker()" class="text-steamGray hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[70vh] overflow-y-auto">
+        <button type="button" onclick="addBlock('artwork')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Full Artwork / GIF</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Large showcase canvas or GIF</div>
+        </button>
+        <button type="button" onclick="addBlock('square_image')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Solid Square Image</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Crisp 1:1 square image or GIF</div>
+        </button>
+        <button type="button" onclick="addBlock('split_media')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Split Media + Text</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Square GIF + guide/credit text</div>
+        </button>
+        <button type="button" onclick="addBlock('dual_gif')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Dual GIF Grid</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Two side-by-side GIF slots</div>
+        </button>
+        <button type="button" onclick="addBlock('connections')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Discord Connections</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Steam, Xbox, Riot, etc.</div>
+        </button>
+        <button type="button" onclick="addBlock('activity')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Live Activity Widget</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Game / Spotify status card</div>
+        </button>
+        <button type="button" onclick="addBlock('rotation')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Main Rotation</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Interactive favorite games</div>
+        </button>
+        <button type="button" onclick="addBlock('links')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Links List</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Steam-style vertical links</div>
+        </button>
+        <button type="button" onclick="addBlock('mini_gif')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Mini GIF Box</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Compact sidebar showcase</div>
+        </button>
+        <button type="button" onclick="addBlock('pc_specs')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">PC Specs / Setup</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Clean key-value hardware grid</div>
+        </button>
+        <button type="button" onclick="addBlock('music_player')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Music / Track Card</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Favorite song + cover art link</div>
+        </button>
+        <button type="button" onclick="addBlock('quote_banner')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Aesthetic Quote</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Minimalist quote + author tag</div>
+        </button>
+        <button type="button" onclick="addBlock('badge_rack')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Badge / Tag Rack</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Monochrome badges &amp; role tags</div>
+        </button>
+        <button type="button" onclick="addBlock('clock_widget')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer">
+          <div class="text-xs font-medium text-white">Live Local Clock</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Real-time ticking time &amp; date</div>
+        </button>
+        <button type="button" onclick="addBlock('info_box')" class="p-3 text-left bg-[#0d0d0d] hover:bg-[#151515] border border-[#222] rounded-[2px] cursor-pointer sm:col-span-2">
+          <div class="text-xs font-medium text-white">Custom Info / Bio Box</div>
+          <div class="text-[11px] text-steamMuted mt-0.5">Custom text, specs, or quote block</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT BLOCK MODAL ==================== -->
+  <div id="editBlockModal" class="fixed inset-0 bg-black/80 z-50 items-center justify-center p-4 hidden">
+    <div class="w-full max-w-md bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1a1a1a]">
+        <h3 id="editBlockModalTitle" class="text-xs font-mono uppercase tracking-widest text-white">Edit Artwork Showcase</h3>
+        <button type="button" onclick="closeEditBlockModal()" class="text-steamGray hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div id="editBlockModalBody" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
+        <label class="flex items-center justify-between p-2.5 bg-[#0c0c0c] border border-[#222] rounded-[2px] cursor-pointer">
+          <span class="text-xs text-white">Show Title Bar</span>
+          <input id="eb-showTitleBar" type="checkbox" class="accent-white cursor-pointer">
+        </label>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Block Title</label>
+          <input id="eb-title" type="text" value="Artwork Showcase" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+        </div>
+      
+          <div>
+            <label class="block text-xs text-steamGray mb-1">GIF / Image URL or Filename (blank = default ink canvas)</label>
+            <input id="eb-mediaUrl" type="text" value="" placeholder="https://... or artwork.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+          </div>
+          <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local GIF / Image (Preview)
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')">
+          </label>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Caption (optional)</label>
+            <input id="eb-caption" type="text" value="monochrome // ink drift" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+          </div>
+        </div>
+      <div class="flex justify-end gap-2 px-4 py-3 border-t border-[#1a1a1a]">
+        <button type="button" onclick="closeEditBlockModal()" class="px-3 py-1.5 bg-[#121212] hover:bg-[#1c1c1c] text-xs text-steamGray hover:text-white rounded-[2px] cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveEditBlockModal()" class="px-4 py-1.5 bg-white hover:bg-[#e5e5e5] text-xs font-medium text-black rounded-[2px] cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT CONNECTION MODAL ==================== -->
+  <div id="connectionModal" class="fixed inset-0 bg-black/80 z-50 items-center justify-center p-4 hidden">
+    <div class="w-full max-w-sm bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1a1a1a]">
+        <h3 id="connModalTitle" class="text-xs font-mono uppercase tracking-widest text-white">Add Connection</h3>
+        <button type="button" onclick="closeConnectionModal()" class="text-steamGray hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Platform</label>
+          <select id="conn-platform" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+            <option value="steam">Steam</option>
+            <option value="xbox">Xbox</option>
+            <option value="riot">Riot Games</option>
+            <option value="discord">Discord</option>
+            <option value="github">GitHub</option>
+            <option value="spotify">Spotify</option>
+            <option value="youtube">YouTube</option>
+            <option value="twitch">Twitch</option>
+            <option value="twitter">X / Twitter</option>
+            <option value="instagram">Instagram</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Display Name / Gamertag</label>
+          <input id="conn-name" type="text" placeholder="e.g. Rain or Tosse#Perc" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+        </div>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Profile URL (optional — adds ↗ arrow)</label>
+          <input id="conn-url" type="text" placeholder="https://steamcommunity.com/id/..." class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+        </div>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Subtitle (optional)</label>
+          <input id="conn-sub" type="text" placeholder="e.g. Member since Nov 28, 2014" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+        </div>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Stats Line (optional — type [G] for Gamerscore icon)</label>
+          <input id="conn-stats" type="text" placeholder="e.g. [G] 24,500 or 59 Games • 296 items" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-4 py-3 border-t border-[#1a1a1a]">
+        <button type="button" onclick="closeConnectionModal()" class="px-3 py-1.5 bg-[#121212] hover:bg-[#1c1c1c] text-xs text-steamGray hover:text-white rounded-[2px] cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveConnectionModal()" class="px-4 py-1.5 bg-white hover:bg-[#e5e5e5] text-xs font-medium text-black rounded-[2px] cursor-pointer">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#0d0d0d] border border-[#2b2b2b] text-xs font-mono text-white rounded-[2px] shadow-2xl flex items-center gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+    <span id="toastText">Block updated</span>
+    <button id="toastUndoBtn" type="button" onclick="undoLastDelete()" class="px-2 py-0.5 bg-white text-black text-[10px] font-bold uppercase rounded-[2px] cursor-pointer hidden">Undo</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION, STATE & GITHUB EXPORT MARKER
+    // =========================================================================
+    const STORAGE_KEY = 'tosse_modular_bio_v5';
+
+    /*__EXPORT_STATE_START__*/
+    const BAKED_STATE = {
+  "profile": {
+    "username": "Tosse",
+    "bio": "",
+    "showLocation": false,
+    "flag": "🇺🇸",
+    "customFlag": "",
+    "location": "United States",
+    "handlePlatform": "steam",
+    "handle": "Tosse",
+    "handleUrl": "https://steamcommunity.com/id/Purpanurp",
+    "avatarUrl": ""
+  },
+  "settings": {
+    "editMode": false,
+    "accent": "ink",
+    "onlineStatus": "online",
+    "bgEffect": "rain",
+    "bgMediaUrl": "",
+    "bgMediaType": "image",
+    "bgDim": 26,
+    "bgBlur": 20,
+    "blockBorderColor": "#ffffff",
+    "transparentOutlines": false,
+    "blockTitleColor": "#8f98a0",
+    "transparentTitles": false,
+    "blockOpacity": 82
+  },
+  "columns": {
+    "left": [
+      {
+        "id": "blk_qln8t8s",
+        "type": "quote_banner",
+        "title": "Quote",
+        "showTitleBar": false,
+        "quote": "Preoccupied with a single leaf, you won’t see the tree.",
+        "author": "Vagabond"
+      },
+      {
+        "id": "blk_artwork_1",
+        "type": "artwork",
+        "title": "Artwork Showcase",
+        "showTitleBar": false,
+        "mediaUrl": "",
+        "caption": ""
+      },
+      {
+        "id": "blk_r1elr00",
+        "type": "artwork",
+        "title": "Artwork Showcase",
+        "showTitleBar": false,
+        "mediaUrl": "",
+        "caption": ""
+      },
+      {
+        "id": "blk_28efa7v",
+        "type": "music_player",
+        "title": "Now Playing",
+        "showTitleBar": true,
+        "mediaUrl": "",
+        "trackTitle": "Sextape",
+        "artist": "Deftones",
+        "trackUrl": "https://open.spotify.com/"
+      }
+    ],
+    "right": [
+      {
+        "id": "blk_conn_1",
+        "type": "connections",
+        "title": "Connections",
+        "showTitleBar": true,
+        "items": [
+          {
+            "id": "c_steam",
+            "platform": "steam",
+            "name": "Rain",
+            "url": "https://steamcommunity.com/",
+            "sub": "Member since Nov 28, 2014",
+            "stats": "59 Games • 0 items • 296 items"
+          },
+          {
+            "id": "c_xbox",
+            "platform": "xbox",
+            "name": "Purpanurp",
+            "url": "https://play.xbox.com/user/Purpanurp",
+            "sub": "Member since Feb 12, 2016",
+            "stats": "[G] 154,301"
+          }
+        ]
+      },
+      {
+        "id": "blk_sq_1",
+        "type": "square_image",
+        "title": "Square Showcase",
+        "showTitleBar": false,
+        "mediaUrl": "",
+        "size": "full",
+        "align": "center"
+      },
+      {
+        "id": "blk_7ctapit",
+        "type": "clock_widget",
+        "title": "Local Time",
+        "showTitleBar": true,
+        "zoneLabel": "CST // US",
+        "use24h": false
+      },
+      {
+        "id": "blk_mquk0ul",
+        "type": "pc_specs",
+        "title": "PC Specs",
+        "showTitleBar": true,
+        "specs": [
+          {
+            "label": "GPU",
+            "value": "RTX 5070"
+          },
+          {
+            "label": "CPU",
+            "value": "Ryzen 5 7600"
+          },
+          {
+            "label": "RAM",
+            "value": "32GB DDR5"
+          },
+          {
+            "label": "Monitor",
+            "value": "1440p 240Hz LCD"
+          }
+        ]
+      }
+    ]
+  }
+};
+    /*__EXPORT_STATE_END__*/
+
+    const ACCENTS = {
+      crimson: '#e11d48',
+      teal: '#57cbde',
+      violet: '#a855f7',
+      ink: '#e5e5e5'
+    };
+
+    const ACTIVITIES = [
+      { id: 'rl', name: 'Rocket League', detail: 'Competitive 2v2 — Champ II', icon: '⚽', type: 'Playing' },
+      { id: 'r6', name: 'Rainbow Six Siege', detail: 'Ranked — Oregon (3-2)', icon: '🎯', type: 'Playing' },
+      { id: 'wf', name: 'Warframe', detail: 'Steel Path — Void Cascade', icon: '⚔️', type: 'Playing' },
+      { id: 'sp', name: 'Spotify', detail: 'Deftones — Sextape', icon: '🎵', type: 'Listening to' }
+    ];
+
+    let appState = null;
+    let activePickerColumn = 'left';
+    let editingBlockRef = null;
+    let stagedBlockFiles = {};
+    let editingConnRef = null;
+    let lastDeletedBlock = null;
+    let toastTimer = null;
+    let activityIndex = 3;
+    let activitySeconds = 588;
+
+    // Platform SVG Icons (crisp inline monochrome icons)
+    function getPlatformIconSvg(platform, sizeClass = 'w-4 h-4') {
+      const icons = {
+        steam: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.35 2.21a2.84 2.84 0 0 1 1.61-.5c.09 0 .18.01.26.02l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.44c.01.08.02.15.02.23a2.84 2.84 0 0 1-5.64.48L2.2 14.5A10 10 0 1 0 12 2zm-3.7 13.73a2.14 2.14 0 1 0 2.14-2.14c-.08 0-.16.01-.24.02l1.24.51a1.57 1.57 0 1 1-1.21 2.9l-1.26-.52a2.12 2.12 0 0 0-.67-.77zm7.14-6.43a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.89-1.89z"/></svg>`,
+        xbox: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.83 3.72a8.26 8.26 0 0 1 2.9 10.61c-.54-2.14-2.28-4.7-4.7-6.86 1.25-1.5 2.04-2.76 1.8-3.75zM12 3.72a8.2 8.2 0 0 1 3.76.91c-.78.66-2.06 1.88-3.76 3.55-1.7-1.67-2.98-2.89-3.76-3.55A8.2 8.2 0 0 1 12 3.72zM7.17 5.72c-.24.99.55 2.25 1.8 3.75-2.42 2.16-4.16 4.72-4.7 6.86a8.26 8.26 0 0 1 2.9-10.61zm4.83 14.56a8.22 8.22 0 0 1-5.8-2.39c.88-1.86 2.86-4.27 5.8-6.46 2.94 2.19 4.92 4.6 5.8 6.46a8.22 8.22 0 0 1-5.8 2.39z"/></svg>`,
+        riot: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12.53 3L3 7.45l2.33 8.85h2.11l-.54-5.58.77-.32 1.38 5.9h2.2l-.38-6.4.77-.31 1.65 6.71h2.25l-.18-7.24.78-.32 1.94 7.56h2.76L21 5.65 12.53 3zm.08 15.14l-7.28-.89.64 2.43L15.6 21l2.83-1.26-5.82-1.6z"/></svg>`,
+        discord: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52.07.07 0 0 0-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 0 0-5.4 0c-.16-.4-.41-.89-.62-1.27a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.93 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>`,
+        github: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>`,
+        youtube: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.4.58A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.86.58 9.4.58 9.4.58s7.54 0 9.4-.58a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+        twitter: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+        twitch: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M4.26 3L3 6.24v13.2h4.24V22l2.6-2.56h3.9L21 12.16V3H4.26zm15 8.4l-3.04 3.04h-4.76L8.9 17v-2.56H5.32V4.74h13.94v6.66zm-3.5-3.7h1.74v4.4h-1.74V7.7zm-4.56 0h1.74v4.4H11.2V7.7z"/></svg>`,
+        spotify: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.58 14.42a.62.62 0 0 1-.85.2c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 0 1-.28-1.21c3.8-.87 7.06-.5 9.69 1.11a.62.62 0 0 1 .2.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.12-9.94-1.16a.78.78 0 1 1-.45-1.49c3.62-1.1 8.13-.57 11.2 1.32a.78.78 0 0 1 .26 1.07zm.1-2.83C14.7 8.96 9.4 8.78 6.32 9.72a.93.93 0 1 1-.54-1.78c3.53-1.07 9.39-.86 13.09 1.34a.93.93 0 0 1-.97 1.59z"/></svg>`,
+        instagram: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.25-.15-4.77-1.69-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.35 2.63 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.63 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.63-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>`
+      };
+      return icons[platform] || icons.discord;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Formats connection subtitle/stats and turns [G] into a crisp Xbox Gamerscore badge
+    function formatConnectionMeta(str) {
+      const escaped = escapeHtml(str || '');
+      const gamerscoreBadge = '<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[#8f98a0] text-[9px] font-sans font-bold leading-none text-[#e5e5e5] mr-1 shrink-0" title="Gamerscore">G</span>';
+      return escaped.replace(/\[G\]/gi, gamerscoreBadge);
+    }
+
+    function uid(prefix = 'blk') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    // =========================================================================
+    // DEFAULT STATE & STORAGE
+    // =========================================================================
+    function getDefaultState() {
+      return JSON.parse(JSON.stringify(BAKED_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && parsed.columns) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // Fallback to baked state
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function resetToDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = getDefaultState();
+      applyAllStateToUI();
+      showToast('Layout reset to defaults');
+    }
+
+    // =========================================================================
+    // TOAST & CLIPBOARD
+    // =========================================================================
+    function showToast(message, allowUndo = false) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      if (allowUndo) {
+        undoBtn.classList.remove('hidden');
+      } else {
+        undoBtn.classList.add('hidden');
+      }
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, allowUndo ? 5000 : 2500);
+    }
+
+    function copyTextToClipboard(text, label = 'Copied') {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`${label}: ${text}`);
+      } catch (e) {
+        showToast(`Copy: ${text}`);
+      }
+    }
+
+    // =========================================================================
+    // HEADER & GLOBAL UI APPLICATION
+    // =========================================================================
+    function handleHeaderPillClick() {
+      const p = appState.profile;
+      if (p.handleUrl && p.handleUrl.trim()) {
+        window.open(p.handleUrl.trim(), '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(p.handle, 'Copied handle');
+      }
+    }
+
+    function applyAllStateToUI() {
+      const p = appState.profile;
+      const s = appState.settings;
+
+      // Edit mode body class
+      document.body.classList.toggle('edit-mode-on', !!s.editMode);
+      const footerEdit = document.getElementById('footerEditToggle');
+      if (footerEdit) {
+        footerEdit.classList.toggle('text-[#a3a3a3]', !!s.editMode);
+      }
+
+      // CSS Variables for accent & block styling
+      const accentHex = ACCENTS[s.accent] || ACCENTS.ink;
+      document.documentElement.style.setProperty('--accent', accentHex);
+      document.documentElement.style.setProperty('--block-border', s.blockBorderColor || '#1e1e1e');
+      document.documentElement.style.setProperty('--block-title', s.blockTitleColor || '#8f98a0');
+      document.documentElement.style.setProperty('--block-bg-alpha', (s.blockOpacity ?? 78) / 100);
+
+      document.body.classList.toggle('transparent-outlines', !!s.transparentOutlines);
+      document.body.classList.toggle('transparent-titles', !!s.transparentTitles);
+
+      // Header text
+      document.getElementById('headerUsername').textContent = p.username || 'Tosse';
+      document.getElementById('headerBio').textContent = p.bio || '';
+
+      // Flag & Location
+      const locRow = document.getElementById('headerLocationRow');
+      if (p.showLocation) {
+        locRow.classList.remove('hidden');
+        const activeFlag = p.flag === 'custom' ? (p.customFlag || '🏴') : (p.flag || '🇺🇸');
+        document.getElementById('headerFlag').textContent = activeFlag;
+        document.getElementById('headerLocation').textContent = p.location || '';
+      } else {
+        locRow.classList.add('hidden');
+      }
+
+      // Header Handle Pill
+      document.getElementById('headerHandleIcon').innerHTML = getPlatformIconSvg(p.handlePlatform || 'discord', 'w-3.5 h-3.5');
+      document.getElementById('headerHandleText').textContent = p.handle || '@purpanurp';
+      const arrowEl = document.getElementById('headerHandleArrow');
+      if (p.handleUrl && p.handleUrl.trim()) {
+        arrowEl.classList.remove('hidden');
+      } else {
+        arrowEl.classList.add('hidden');
+      }
+
+      // Avatar
+      const avImg = document.getElementById('headerAvatarImg');
+      const avFallback = document.getElementById('headerAvatarFallback');
+      if (p.avatarUrl && p.avatarUrl.trim()) {
+        avImg.src = p.avatarUrl.trim();
+        avImg.classList.remove('hidden');
+        avFallback.classList.add('hidden');
+      } else {
+        avImg.classList.add('hidden');
+        avFallback.classList.remove('hidden');
+      }
+
+      // Status Strip
+      const dot = document.getElementById('statusDot');
+      const stText = document.getElementById('statusText');
+      const stSub = document.getElementById('statusSub');
+      if (s.onlineStatus === 'dnd') {
+        dot.style.backgroundColor = '#e11d48';
+        stText.style.color = '#e11d48';
+        stText.textContent = 'Do Not Disturb';
+        stSub.textContent = 'BUSY';
+      } else if (s.onlineStatus === 'idle') {
+        dot.style.backgroundColor = '#eab308';
+        stText.style.color = '#eab308';
+        stText.textContent = 'Currently Away';
+        stSub.textContent = 'IDLE';
+      } else {
+        dot.style.backgroundColor = '#57cbde';
+        stText.style.color = '#57cbde';
+        stText.textContent = 'Currently Online';
+        stSub.textContent = 'ACTIVE';
+      }
+
+      // Background Media
+      applyBgMediaToDOM();
+
+      // Sync Customize Drawer inputs
+      syncDrawerInputs();
+
+      // Render both modular columns
+      renderColumns();
+    }
+
+    function applyBgMediaToDOM() {
+      const s = appState.settings;
+      const container = document.getElementById('bgMediaContainer');
+      const img = document.getElementById('bgMediaImg');
+      const vid = document.getElementById('bgMediaVideo');
+      const overlay = document.getElementById('bgMediaOverlay');
+
+      if (!s.bgMediaUrl || !s.bgMediaUrl.trim()) {
+        container.classList.add('hidden');
+        img.classList.add('hidden');
+        vid.classList.add('hidden');
+        vid.pause();
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const url = s.bgMediaUrl.trim();
+      const isVideo = s.bgMediaType === 'video' || /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+      const blurPx = s.bgBlur || 0;
+
+      if (isVideo) {
+        img.classList.add('hidden');
+        if (vid.getAttribute('src') !== url) {
+          vid.setAttribute('src', url);
+        }
+        vid.style.filter = `blur(${blurPx}px) scale(${blurPx > 0 ? 1.05 : 1})`;
+        vid.classList.remove('hidden');
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+        vid.classList.add('hidden');
+        img.src = url;
+        img.style.filter = `blur(${blurPx}px) scale(${blurPx > 0 ? 1.05 : 1})`;
+        img.classList.remove('hidden');
+      }
+
+      overlay.style.opacity = (s.bgDim ?? 65) / 100;
+    }
+
+    function syncDrawerInputs() {
+      const p = appState.profile;
+      const s = appState.settings;
+
+      document.getElementById('inputUsername').value = p.username || '';
+      document.getElementById('inputBio').value = p.bio || '';
+      document.getElementById('toggleShowLocation').checked = !!p.showLocation;
+      document.getElementById('locationControlsWrap').classList.toggle('hidden', !p.showLocation);
+      document.getElementById('selectFlag').value = p.flag || '🇺🇸';
+      document.getElementById('customFlagWrap').classList.toggle('hidden', p.flag !== 'custom');
+      document.getElementById('inputCustomFlag').value = p.customFlag || '';
+      document.getElementById('inputLocation').value = p.location || '';
+
+      document.getElementById('selectHandlePlatform').value = p.handlePlatform || 'discord';
+      document.getElementById('inputHandle').value = p.handle || '';
+      document.getElementById('inputHandleUrl').value = p.handleUrl || '';
+      document.getElementById('url-avatar').value = p.avatarUrl && !p.avatarUrl.startsWith('blob:') ? p.avatarUrl : '';
+
+      document.getElementById('selectBgEffect').value = s.bgEffect || 'particles';
+      document.getElementById('inputBgMediaUrl').value = s.bgMediaUrl && !s.bgMediaUrl.startsWith('blob:') ? s.bgMediaUrl : '';
+      document.getElementById('sliderBgDim').value = s.bgDim ?? 65;
+      document.getElementById('bgDimVal').textContent = `${s.bgDim ?? 65}%`;
+      document.getElementById('sliderBgBlur').value = s.bgBlur ?? 0;
+      document.getElementById('bgBlurVal').textContent = `${s.bgBlur ?? 0}px`;
+
+      document.getElementById('inputBlockBorderColor').value = s.blockBorderColor || '#1e1e1e';
+      document.getElementById('toggleTransparentOutlines').checked = !!s.transparentOutlines;
+      document.getElementById('inputBlockTitleColor').value = s.blockTitleColor || '#8f98a0';
+      document.getElementById('toggleTransparentTitles').checked = !!s.transparentTitles;
+      document.getElementById('sliderBlockOpacity').value = s.blockOpacity ?? 78;
+      document.getElementById('blockOpacityVal').textContent = `${s.blockOpacity ?? 78}%`;
+    }
+
+    // =========================================================================
+    // MODULAR BLOCK RENDERING
+    // =========================================================================
+    function renderBlockToolbar(col, idx, total, blockId, floating = false) {
+      const wrapClass = floating
+        ? 'edit-only floating-toolbar items-center gap-1'
+        : 'edit-only items-center gap-1';
+
+      return `
+        <div class="${wrapClass}">
+          <button type="button" onclick="moveBlock('${col}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move Up" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↑</button>
+          <button type="button" onclick="moveBlock('${col}', ${idx}, 1)" ${idx === total - 1 ? 'disabled' : ''} title="Move Down" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white disabled:opacity-25 cursor-pointer">↓</button>
+          <button type="button" onclick="transferBlock('${col}', '${blockId}')" title="Move to Other Column" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">⇄</button>
+          <button type="button" onclick="openEditBlockModal('${col}', '${blockId}')" title="Edit Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-white cursor-pointer">✎</button>
+          <button type="button" onclick="removeBlock('${col}', '${blockId}')" title="Remove Block" class="px-1.5 py-0.5 text-[10px] font-mono text-steamGray hover:text-[#e11d48] cursor-pointer">×</button>
+        </div>
+      `;
+    }
+
+    function renderBlockHeader(col, idx, total, b) {
+      const showBar = b.showTitleBar !== false;
+      if (!showBar) {
+        return renderBlockToolbar(col, idx, total, b.id, true);
+      }
+      return `
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-[#161616]">
+          <h2 class="mod-block-title text-xs font-mono uppercase tracking-wider truncate">${escapeHtml(b.title || '')}</h2>
+          ${renderBlockToolbar(col, idx, total, b.id, false)}
+        </div>
+      `;
+    }
+
+    function renderBlockHtml(col, idx, total, b) {
+      const headerHtml = renderBlockHeader(col, idx, total, b);
+
+      if (b.type === 'artwork') {
+        const mediaContent = b.mediaUrl
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title)}" class="w-full max-h-[540px] object-cover block" />`
+          : `<canvas data-ink-canvas="main" width="600" height="400" class="w-full h-[320px] sm:h-[400px] block bg-black"></canvas>`;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="relative bg-black">
+              ${mediaContent}
+              ${b.caption ? `<div class="px-4 py-2 text-[11px] font-mono text-steamMuted border-t border-[#141414]">${escapeHtml(b.caption)}</div>` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'square_image') {
+        const sizeMap = {
+          full: 'w-full',
+          medium: 'w-48 sm:w-56',
+          compact: 'w-32 sm:w-36'
+        };
+        const alignMap = {
+          left: 'justify-start',
+          center: 'justify-center',
+          right: 'justify-end'
+        };
+        const sizeClass = sizeMap[b.size || 'full'] || 'w-full';
+        const alignClass = alignMap[b.align || 'center'] || 'justify-center';
+        const isFull = (b.size || 'full') === 'full';
+        const squareInner = b.mediaUrl
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title || '')}" class="w-full h-full object-cover block" />`
+          : `<canvas data-ink-canvas="eye" width="300" height="300" class="w-full h-full block bg-black"></canvas>`;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="${isFull ? 'bg-black' : 'p-4 flex ' + alignClass}">
+              <div class="${sizeClass} aspect-square overflow-hidden bg-black ${isFull ? '' : 'border border-[#222]'}">
+                ${squareInner}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'split_media') {
+        const mediaContent = b.mediaUrl
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="" class="w-[100px] h-[100px] object-cover border border-[#222] shrink-0" />`
+          : `<canvas data-ink-canvas="eye" width="110" height="110" class="w-[100px] h-[100px] border border-[#222] shrink-0 bg-black"></canvas>`;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 flex items-center gap-4">
+              ${mediaContent}
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="text-xs sm:text-[13px] text-[#d4d4d4] leading-snug">${escapeHtml(b.heading || '')}</div>
+                ${b.subtext ? `<div class="flex items-center gap-2 text-[11px] font-mono text-steamMuted"><span class="accent-text">★★★★★</span><span>${escapeHtml(b.subtext)}</span></div>` : ''}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'dual_gif') {
+        const slot1 = b.mediaUrl1
+          ? `<img src="${escapeHtml(b.mediaUrl1)}" alt="" class="w-full h-44 object-cover block" />`
+          : `<canvas data-ink-canvas="wave" width="300" height="180" class="w-full h-44 block bg-black"></canvas>`;
+        const slot2 = b.mediaUrl2
+          ? `<img src="${escapeHtml(b.mediaUrl2)}" alt="" class="w-full h-44 object-cover block" />`
+          : `<canvas data-ink-canvas="eye" width="300" height="180" class="w-full h-44 block bg-black"></canvas>`;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="border border-[#1c1c1c] overflow-hidden bg-black">${slot1}</div>
+              <div class="border border-[#1c1c1c] overflow-hidden bg-black">${slot2}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'connections') {
+        const itemsHtml = (b.items || []).map(item => {
+          const hasUrl = item.url && item.url.trim().length > 0;
+          const actionAttr = hasUrl
+            ? `onclick="window.open('${escapeHtml(item.url.trim())}', '_blank', 'noopener,noreferrer')"`
+            : `onclick="copyTextToClipboard('${escapeHtml(item.name)}', 'Copied ${escapeHtml(item.platform)}')"`;
+
+          return `
+            <div class="group flex items-start justify-between gap-2 p-2.5 bg-[#0a0a0a] hover:bg-[#111111] border border-[#1a1a1a] hover:border-[#2e2e2e] rounded-[2px] transition">
+              <div ${actionAttr} class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <div class="w-7 h-7 rounded-[2px] bg-[#141414] border border-[#242424] flex items-center justify-center text-[#d4d4d4] shrink-0 mt-0.5">
+                  ${getPlatformIconSvg(item.platform, 'w-3.5 h-3.5')}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-white">
+                    <span class="truncate ${hasUrl ? 'underline decoration-[#444] underline-offset-2 group-hover:decoration-white' : ''}">${escapeHtml(item.name)}</span>
+                    ${hasUrl ? '<span class="text-[11px] text-steamGray group-hover:text-white leading-none">↗</span>' : ''}
+                  </div>
+                  ${item.sub ? `<div class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">${formatConnectionMeta(item.sub)}</div>` : ''}
+                  ${item.stats ? `<div class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">${formatConnectionMeta(item.stats)}</div>` : ''}
+                </div>
+              </div>
+              <div class="edit-only items-center gap-1 shrink-0">
+                <button type="button" onclick="openConnectionModal('${col}', '${b.id}', '${item.id}')" class="p-1 text-[10px] text-steamGray hover:text-white cursor-pointer" title="Edit">✎</button>
+                <button type="button" onclick="removeConnection('${col}', '${b.id}', '${item.id}')" class="p-1 text-[10px] text-steamGray hover:text-[#e11d48] cursor-pointer" title="Delete">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 space-y-3">
+              <div class="space-y-2">${itemsHtml}</div>
+              <button
+                type="button"
+                onclick="openConnectionModal('${col}', '${b.id}', null)"
+                class="edit-only w-full py-1.5 items-center justify-center gap-1 bg-[#0b0b0b] hover:bg-[#141414] border border-dashed border-[#262626] text-[11px] font-mono text-steamGray hover:text-white rounded-[2px] cursor-pointer"
+              >
+                + Add Connection
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'activity') {
+        const act = ACTIVITIES[activityIndex % ACTIVITIES.length];
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-[#0f0f0f] border border-[#242424] rounded-[2px] flex items-center justify-center text-lg shrink-0">
+                  ${act.icon}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">${act.type}</div>
+                  <div class="text-xs font-medium text-white truncate">${act.name}</div>
+                  <div class="text-[11px] text-steamGray truncate">${act.detail}</div>
+                </div>
+                <div class="flex items-end gap-0.5 h-4 shrink-0">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#141414] text-[10px] font-mono text-steamMuted">
+                <span data-activity-timer>${formatElapsed(activitySeconds)} elapsed</span>
+                <button type="button" onclick="cycleActivity()" class="text-steamGray hover:text-white cursor-pointer">Switch ↻</button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'rotation') {
+        const items = ACTIVITIES.map((act, i) => `
+          <button
+            type="button"
+            onclick="selectActivity(${i})"
+            class="flex items-center gap-2 p-2 bg-[#0a0a0a] hover:bg-[#141414] border ${i === activityIndex ? 'accent-border' : 'border-[#1a1a1a]'} rounded-[2px] text-left transition cursor-pointer"
+          >
+            <span class="text-sm">${act.icon}</span>
+            <span class="text-[11px] text-[#d4d4d4] truncate">${act.name}</span>
+          </button>
+        `).join('');
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-3 grid grid-cols-2 gap-2">${items}</div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'links') {
+        const rows = (b.links || []).map(l => {
+          const isUrl = l.url && /^https?:\/\//i.test(l.url.trim());
+          return `
+            <button
+              type="button"
+              onclick="${isUrl ? `window.open('${escapeHtml(l.url.trim())}', '_blank', 'noopener,noreferrer')` : `copyTextToClipboard('${escapeHtml(l.url || l.label)}', 'Copied')`}"
+              class="w-full flex items-center justify-between py-1.5 text-xs text-[#c9d1d9] hover:text-white transition cursor-pointer"
+            >
+              <span>${escapeHtml(l.label)}</span>
+              <span class="text-[11px] font-mono text-steamMuted">${escapeHtml(l.meta || (isUrl ? '↗' : 'copy'))}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="px-4 py-2 divide-y divide-[#141414]">${rows}</div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'mini_gif') {
+        const mediaContent = b.mediaUrl
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="" class="w-full h-36 object-cover block" />`
+          : `<canvas data-ink-canvas="wave" width="300" height="140" class="w-full h-36 block bg-black"></canvas>`;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="bg-black">${mediaContent}</div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'pc_specs') {
+        const specsRows = (b.specs || []).map(item => `
+          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">${escapeHtml(item.label)}</div>
+            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="${escapeHtml(item.value)}">${escapeHtml(item.value)}</div>
+          </div>
+        `).join('');
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${specsRows}</div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'music_player') {
+        const coverHtml = b.mediaUrl
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="" class="w-14 h-14 object-cover border border-[#242424] shrink-0" />`
+          : `<div class="w-14 h-14 bg-[#0f0f0f] border border-[#242424] flex items-center justify-center text-lg shrink-0">♫</div>`;
+        const hasUrl = b.trackUrl && b.trackUrl.trim().length > 0;
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 flex items-center gap-3.5 ${hasUrl ? 'cursor-pointer hover:bg-[#0e0e0e] transition' : ''}" ${hasUrl ? `onclick="window.open('${escapeHtml(b.trackUrl.trim())}', '_blank', 'noopener,noreferrer')"` : ''}>
+              ${coverHtml}
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">Pinned Track</div>
+                <div class="text-xs font-medium text-white truncate mt-0.5">${escapeHtml(b.trackTitle || 'Sextape')}</div>
+                <div class="text-[11px] text-steamGray truncate">${escapeHtml(b.artist || 'Deftones')}</div>
+                <div class="mt-2 h-1 w-full bg-[#1a1a1a] overflow-hidden rounded-full">
+                  <div class="h-full w-2/3 accent-bg"></div>
+                </div>
+              </div>
+              ${hasUrl ? '<span class="text-xs text-steamGray shrink-0">↗</span>' : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'quote_banner') {
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4">
+              <blockquote class="border-l-2 accent-border pl-3.5 py-0.5">
+                <p class="text-xs sm:text-[13px] italic text-[#d4d4d4] leading-relaxed">"${escapeHtml(b.quote || '')}"</p>
+                ${b.author ? `<footer class="text-[10px] font-mono uppercase tracking-wider text-steamMuted mt-2">— ${escapeHtml(b.author)}</footer>` : ''}
+              </blockquote>
+            </div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'badge_rack') {
+        const tagsHtml = (b.tags || []).map(tag => `
+          <span class="px-2.5 py-1 bg-[#0b0b0b] border border-[#222] text-[11px] font-mono text-[#d4d4d4] rounded-[2px]">${escapeHtml(tag)}</span>
+        `).join('');
+
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 flex flex-wrap gap-2">${tagsHtml}</div>
+          </section>
+        `;
+      }
+
+      if (b.type === 'clock_widget') {
+        const now = new Date();
+        const timeStr = formatClockTime(now, b.use24h);
+        const dateStr = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        return `
+          <section class="mod-block overflow-hidden">
+            ${headerHtml}
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div>
+                <div data-live-clock="${b.use24h ? '24' : '12'}" class="text-xl sm:text-2xl font-mono tracking-tight text-white leading-none">${timeStr}</div>
+                <div data-live-date class="text-[11px] font-mono text-steamMuted mt-1.5">${dateStr}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-mono uppercase tracking-widest accent-text">${escapeHtml(b.zoneLabel || 'LOCAL')}</div>
+                <div class="text-[10px] font-mono text-steamMuted mt-0.5">SYNCED</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Default: info_box
+      return `
+        <section class="mod-block overflow-hidden">
+          ${headerHtml}
+          <div class="p-4 text-xs text-[#b8b8b8] leading-relaxed whitespace-pre-line">${escapeHtml(b.content || '')}</div>
+        </section>
+      `;
+    }
+
+    function renderColumns() {
+      ['left', 'right'].forEach(col => {
+        const container = document.getElementById(col === 'left' ? 'leftColumnContainer' : 'rightColumnContainer');
+        const list = appState.columns[col] || [];
+        container.innerHTML = list.map((b, idx) => renderBlockHtml(col, idx, list.length, b)).join('');
+      });
+    }
+
+    // =========================================================================
+    // MODULAR BLOCK ACTIONS (ADD, MOVE, TRANSFER, REMOVE, EDIT)
+    // =========================================================================
+    function openBlockPicker(col) {
+      activePickerColumn = col;
+      const m = document.getElementById('blockPickerModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeBlockPicker() {
+      const m = document.getElementById('blockPickerModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function addBlock(type) {
+      let newBlock = { id: uid(), type, title: 'New Block', showTitleBar: true };
+
+      if (type === 'artwork') {
+        newBlock = { ...newBlock, title: 'Artwork Showcase', mediaUrl: '', caption: '' };
+      } else if (type === 'square_image') {
+        newBlock = { ...newBlock, title: 'Square Showcase', showTitleBar: false, mediaUrl: '', size: 'full', align: 'center' };
+      } else if (type === 'split_media') {
+        newBlock = { ...newBlock, title: 'Featured Showcase', mediaUrl: '', heading: 'Custom Title / Credit', subtext: '100% monochrome' };
+      } else if (type === 'dual_gif') {
+        newBlock = { ...newBlock, title: 'Dual GIF Grid', mediaUrl1: '', mediaUrl2: '' };
+      } else if (type === 'connections') {
+        newBlock = { ...newBlock, title: 'Connections', items: [] };
+      } else if (type === 'activity') {
+        newBlock = { ...newBlock, title: 'Live Activity' };
+      } else if (type === 'rotation') {
+        newBlock = { ...newBlock, title: 'Main Rotation' };
+      } else if (type === 'links') {
+        newBlock = {
+          ...newBlock,
+          title: 'Links',
+          links: [
+            { label: 'Steam Profile', url: 'https://steamcommunity.com/', meta: '↗' },
+            { label: 'GitHub', url: 'https://github.com/', meta: '↗' }
+          ]
+        };
+      } else if (type === 'mini_gif') {
+        newBlock = { ...newBlock, title: 'Mini Showcase', mediaUrl: '' };
+      } else if (type === 'pc_specs') {
+        newBlock = {
+          ...newBlock,
+          title: 'PC Specs',
+          specs: [
+            { label: 'GPU', value: 'RTX 4070 Super' },
+            { label: 'CPU', value: 'Ryzen 7 7800X3D' },
+            { label: 'RAM', value: '32GB DDR5' },
+            { label: 'Monitor', value: '240Hz OLED' }
+          ]
+        };
+      } else if (type === 'music_player') {
+        newBlock = {
+          ...newBlock,
+          title: 'Now Playing',
+          mediaUrl: '',
+          trackTitle: 'Sextape',
+          artist: 'Deftones',
+          trackUrl: 'https://open.spotify.com/'
+        };
+      } else if (type === 'quote_banner') {
+        newBlock = {
+          ...newBlock,
+          title: 'Quote',
+          showTitleBar: false,
+          quote: 'Preoccupied with a single leaf, you won’t see the tree.',
+          author: 'Vagabond'
+        };
+      } else if (type === 'badge_rack') {
+        newBlock = {
+          ...newBlock,
+          title: 'Badges & Tags',
+          tags: ['MONOCHROME', 'NIGHT OWL', 'FPS', 'EST. 2014']
+        };
+      } else if (type === 'clock_widget') {
+        newBlock = {
+          ...newBlock,
+          title: 'Local Time',
+          zoneLabel: 'CST // US',
+          use24h: false
+        };
+      } else if (type === 'info_box') {
+        newBlock = { ...newBlock, title: 'About Me', content: 'Add your specs, quotes, or notes here.' };
+      }
+
+      appState.columns[activePickerColumn].push(newBlock);
+      saveState();
+      renderColumns();
+      closeBlockPicker();
+      showToast(`Added ${newBlock.title}`);
+    }
+
+    function moveBlock(col, idx, dir) {
+      const arr = appState.columns[col];
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      saveState();
+      renderColumns();
+    }
+
+    function transferBlock(col, blockId) {
+      const otherCol = col === 'left' ? 'right' : 'left';
+      const idx = appState.columns[col].findIndex(b => b.id === blockId);
+      if (idx === -1) return;
+      const [blk] = appState.columns[col].splice(idx, 1);
+      appState.columns[otherCol].push(blk);
+      saveState();
+      renderColumns();
+      showToast(`Moved to ${otherCol === 'left' ? 'Left Column' : 'Right Sidebar'}`);
+    }
+
+    function removeBlock(col, blockId) {
+      const idx = appState.columns[col].findIndex(b => b.id === blockId);
+      if (idx === -1) return;
+      const [removed] = appState.columns[col].splice(idx, 1);
+      lastDeletedBlock = { col, idx, block: removed };
+      saveState();
+      renderColumns();
+      showToast(`Removed "${removed.title}"`, true);
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedBlock) return;
+      const { col, idx, block } = lastDeletedBlock;
+      appState.columns[col].splice(idx, 0, block);
+      lastDeletedBlock = null;
+      saveState();
+      renderColumns();
+      showToast('Restored block');
+    }
+
+    function openEditBlockModal(col, blockId) {
+      const b = appState.columns[col].find(x => x.id === blockId);
+      if (!b) return;
+      editingBlockRef = { col, blockId };
+      stagedBlockFiles = {};
+
+      document.getElementById('editBlockModalTitle').textContent = `Edit ${b.title || 'Block'}`;
+      let html = `
+        <label class="flex items-center justify-between p-2.5 bg-[#0c0c0c] border border-[#222] rounded-[2px] cursor-pointer">
+          <span class="text-xs text-white">Show Title Bar</span>
+          <input id="eb-showTitleBar" type="checkbox" ${b.showTitleBar !== false ? 'checked' : ''} class="accent-white cursor-pointer" />
+        </label>
+        <div>
+          <label class="block text-xs text-steamGray mb-1">Block Title</label>
+          <input id="eb-title" type="text" value="${escapeHtml(b.title || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+        </div>
+      `;
+
+      if (b.type === 'artwork') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">GIF / Image URL or Filename (blank = default ink canvas)</label>
+            <input id="eb-mediaUrl" type="text" value="${b.mediaUrl && !b.mediaUrl.startsWith('blob:') ? escapeHtml(b.mediaUrl) : ''}" placeholder="https://... or artwork.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local GIF / Image (Preview)
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')" />
+          </label>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Caption (optional)</label>
+            <input id="eb-caption" type="text" value="${escapeHtml(b.caption || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+        `;
+      } else if (b.type === 'square_image') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Square Image / GIF URL or Filename</label>
+            <input id="eb-mediaUrl" type="text" value="${b.mediaUrl && !b.mediaUrl.startsWith('blob:') ? escapeHtml(b.mediaUrl) : ''}" placeholder="https://... or square.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local Image / GIF (Preview)
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')" />
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-steamGray mb-1">Square Size</label>
+              <select id="eb-size" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+                <option value="full" ${(b.size || 'full') === 'full' ? 'selected' : ''}>Full Column Width</option>
+                <option value="medium" ${b.size === 'medium' ? 'selected' : ''}>Medium Square</option>
+                <option value="compact" ${b.size === 'compact' ? 'selected' : ''}>Compact Square</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-steamGray mb-1">Alignment</label>
+              <select id="eb-align" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+                <option value="center" ${(b.align || 'center') === 'center' ? 'selected' : ''}>Center</option>
+                <option value="left" ${b.align === 'left' ? 'selected' : ''}>Left</option>
+                <option value="right" ${b.align === 'right' ? 'selected' : ''}>Right</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (b.type === 'split_media') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Square GIF / Image URL or Filename (blank = default eye)</label>
+            <input id="eb-mediaUrl" type="text" value="${b.mediaUrl && !b.mediaUrl.startsWith('blob:') ? escapeHtml(b.mediaUrl) : ''}" placeholder="https://... or eye.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local GIF / Image (Preview)
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')" />
+          </label>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Main Text</label>
+            <input id="eb-heading" type="text" value="${escapeHtml(b.heading || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Rating / Subtext</label>
+            <input id="eb-subtext" type="text" value="${escapeHtml(b.subtext || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+        `;
+      } else if (b.type === 'dual_gif') {
+        html += `
+          <div class="space-y-2 p-3 bg-[#0a0a0a] border border-[#1a1a1a]">
+            <div class="text-[11px] font-mono text-steamGray">Slot 01</div>
+            <input id="eb-mediaUrl1" type="text" value="${b.mediaUrl1 && !b.mediaUrl1.startsWith('blob:') ? escapeHtml(b.mediaUrl1) : ''}" placeholder="URL or filename (e.g. gif1.gif)..." class="w-full px-2.5 py-1 bg-black border border-[#242424] text-xs text-white" />
+            <label class="block text-center py-1.5 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">Upload Local File<input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl1')" /></label>
+          </div>
+          <div class="space-y-2 p-3 bg-[#0a0a0a] border border-[#1a1a1a]">
+            <div class="text-[11px] font-mono text-steamGray">Slot 02</div>
+            <input id="eb-mediaUrl2" type="text" value="${b.mediaUrl2 && !b.mediaUrl2.startsWith('blob:') ? escapeHtml(b.mediaUrl2) : ''}" placeholder="URL or filename (e.g. gif2.gif)..." class="w-full px-2.5 py-1 bg-black border border-[#242424] text-xs text-white" />
+            <label class="block text-center py-1.5 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">Upload Local File<input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl2')" /></label>
+          </div>
+        `;
+      } else if (b.type === 'mini_gif') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">GIF / Image URL or Filename (blank = default wave canvas)</label>
+            <input id="eb-mediaUrl" type="text" value="${b.mediaUrl && !b.mediaUrl.startsWith('blob:') ? escapeHtml(b.mediaUrl) : ''}" placeholder="https://... or mini.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local GIF / Image
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')" />
+          </label>
+        `;
+      } else if (b.type === 'connections') {
+        html += `
+          <div class="text-[11px] text-steamMuted">Use the <span class="text-white font-mono">+ Add Connection</span> or row edit buttons directly inside the block to manage connections.</div>
+        `;
+      } else if (b.type === 'pc_specs') {
+        const specLines = (b.specs || []).map(s => `${s.label} | ${s.value}`).join('\n');
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Specs (one per line: Label | Value)</label>
+            <textarea id="eb-specs" rows="5" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs font-mono text-white rounded-[2px]">${escapeHtml(specLines)}</textarea>
+          </div>
+        `;
+      } else if (b.type === 'music_player') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Album Cover URL or Filename (optional)</label>
+            <input id="eb-mediaUrl" type="text" value="${b.mediaUrl && !b.mediaUrl.startsWith('blob:') ? escapeHtml(b.mediaUrl) : ''}" placeholder="https://... or cover.jpg" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <label class="block text-center py-1.5 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
+            Upload Local Cover (Preview)
+            <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')" />
+          </label>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Track Title</label>
+            <input id="eb-trackTitle" type="text" value="${escapeHtml(b.trackTitle || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Artist</label>
+            <input id="eb-artist" type="text" value="${escapeHtml(b.artist || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Spotify / YouTube / SoundCloud URL (optional)</label>
+            <input id="eb-trackUrl" type="text" value="${escapeHtml(b.trackUrl || '')}" placeholder="https://open.spotify.com/..." class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+        `;
+      } else if (b.type === 'quote_banner') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Quote Text</label>
+            <textarea id="eb-quote" rows="3" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">${escapeHtml(b.quote || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Author / Source (optional)</label>
+            <input id="eb-author" type="text" value="${escapeHtml(b.author || '')}" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]" />
+          </div>
+        `;
+      } else if (b.type === 'badge_rack') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Badges / Tags (comma separated)</label>
+            <input id="eb-tags" type="text" value="${escapeHtml((b.tags || []).join(', '))}" placeholder="MONOCHROME, NIGHT OWL, FPS" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs font-mono text-white rounded-[2px]" />
+          </div>
+        `;
+      } else if (b.type === 'clock_widget') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Timezone / Location Tag</label>
+            <input id="eb-zoneLabel" type="text" value="${escapeHtml(b.zoneLabel || 'LOCAL')}" placeholder="CST // US" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs font-mono text-white rounded-[2px]" />
+          </div>
+          <label class="flex items-center justify-between p-2.5 bg-[#0c0c0c] border border-[#222] rounded-[2px] cursor-pointer">
+            <span class="text-xs text-white">24-Hour Format</span>
+            <input id="eb-use24h" type="checkbox" ${b.use24h ? 'checked' : ''} class="accent-white cursor-pointer" />
+          </label>
+        `;
+      } else if (b.type === 'links') {
+        const lines = (b.links || []).map(l => `${l.label} | ${l.url || ''}`).join('\n');
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Links (one per line: Label | URL)</label>
+            <textarea id="eb-links" rows="5" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs font-mono text-white rounded-[2px]">${escapeHtml(lines)}</textarea>
+          </div>
+        `;
+      } else if (b.type === 'info_box') {
+        html += `
+          <div>
+            <label class="block text-xs text-steamGray mb-1">Content</label>
+            <textarea id="eb-content" rows="5" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">${escapeHtml(b.content || '')}</textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById('editBlockModalBody').innerHTML = html;
+      const m = document.getElementById('editBlockModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function stageBlockFile(event, field) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      stagedBlockFiles[field] = URL.createObjectURL(file);
+      showToast('Local file staged — click Save Changes');
+    }
+
+    function closeEditBlockModal() {
+      editingBlockRef = null;
+      stagedBlockFiles = {};
+      const m = document.getElementById('editBlockModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveEditBlockModal() {
+      if (!editingBlockRef) return;
+      const { col, blockId } = editingBlockRef;
+      const b = appState.columns[col].find(x => x.id === blockId);
+      if (!b) return;
+
+      b.showTitleBar = document.getElementById('eb-showTitleBar').checked;
+      b.title = document.getElementById('eb-title').value.trim();
+
+      if (b.type === 'artwork') {
+        b.mediaUrl = stagedBlockFiles.mediaUrl || document.getElementById('eb-mediaUrl').value.trim();
+        b.caption = document.getElementById('eb-caption').value.trim();
+      } else if (b.type === 'square_image') {
+        b.mediaUrl = stagedBlockFiles.mediaUrl || document.getElementById('eb-mediaUrl').value.trim();
+        b.size = document.getElementById('eb-size').value;
+        b.align = document.getElementById('eb-align').value;
+      } else if (b.type === 'split_media') {
+        b.mediaUrl = stagedBlockFiles.mediaUrl || document.getElementById('eb-mediaUrl').value.trim();
+        b.heading = document.getElementById('eb-heading').value.trim();
+        b.subtext = document.getElementById('eb-subtext').value.trim();
+      } else if (b.type === 'dual_gif') {
+        b.mediaUrl1 = stagedBlockFiles.mediaUrl1 || document.getElementById('eb-mediaUrl1').value.trim();
+        b.mediaUrl2 = stagedBlockFiles.mediaUrl2 || document.getElementById('eb-mediaUrl2').value.trim();
+      } else if (b.type === 'mini_gif') {
+        b.mediaUrl = stagedBlockFiles.mediaUrl || document.getElementById('eb-mediaUrl').value.trim();
+      } else if (b.type === 'pc_specs') {
+        const raw = document.getElementById('eb-specs').value;
+        b.specs = raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+          const [label, value] = line.split('|').map(s => s.trim());
+          return { label: label || 'ITEM', value: value || '' };
+        });
+      } else if (b.type === 'music_player') {
+        b.mediaUrl = stagedBlockFiles.mediaUrl || document.getElementById('eb-mediaUrl').value.trim();
+        b.trackTitle = document.getElementById('eb-trackTitle').value.trim();
+        b.artist = document.getElementById('eb-artist').value.trim();
+        b.trackUrl = document.getElementById('eb-trackUrl').value.trim();
+      } else if (b.type === 'quote_banner') {
+        b.quote = document.getElementById('eb-quote').value.trim();
+        b.author = document.getElementById('eb-author').value.trim();
+      } else if (b.type === 'badge_rack') {
+        b.tags = document.getElementById('eb-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+      } else if (b.type === 'clock_widget') {
+        b.zoneLabel = document.getElementById('eb-zoneLabel').value.trim() || 'LOCAL';
+        b.use24h = document.getElementById('eb-use24h').checked;
+      } else if (b.type === 'links') {
+        const raw = document.getElementById('eb-links').value;
+        b.links = raw.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+          const [label, url] = line.split('|').map(s => s.trim());
+          return { label: label || 'Link', url: url || '' };
+        });
+      } else if (b.type === 'info_box') {
+        b.content = document.getElementById('eb-content').value;
+      }
+
+      saveState();
+      renderColumns();
+      closeEditBlockModal();
+      showToast('Block updated');
+    }
+
+    // =========================================================================
+    // CONNECTIONS MODAL ACTIONS
+    // =========================================================================
+    function openConnectionModal(col, blockId, connId) {
+      const b = appState.columns[col].find(x => x.id === blockId);
+      if (!b) return;
+      editingConnRef = { col, blockId, connId };
+
+      const existing = connId ? (b.items || []).find(c => c.id === connId) : null;
+      document.getElementById('connModalTitle').textContent = existing ? 'Edit Connection' : 'Add Connection';
+      document.getElementById('conn-platform').value = existing ? existing.platform : 'steam';
+      document.getElementById('conn-name').value = existing ? existing.name : '';
+      document.getElementById('conn-url').value = existing ? (existing.url || '') : '';
+      document.getElementById('conn-sub').value = existing ? (existing.sub || '') : '';
+      document.getElementById('conn-stats').value = existing ? (existing.stats || '') : '';
+
+      const m = document.getElementById('connectionModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConnectionModal() {
+      editingConnRef = null;
+      const m = document.getElementById('connectionModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveConnectionModal() {
+      if (!editingConnRef) return;
+      const { col, blockId, connId } = editingConnRef;
+      const isEditing = !!connId;
+      const b = appState.columns[col].find(x => x.id === blockId);
+      if (!b) return;
+
+      const name = document.getElementById('conn-name').value.trim();
+      if (!name) {
+        showToast('Enter a display name');
+        return;
+      }
+
+      const payload = {
+        id: isEditing ? connId : uid('conn'),
+        platform: document.getElementById('conn-platform').value,
+        name,
+        url: document.getElementById('conn-url').value.trim(),
+        sub: document.getElementById('conn-sub').value.trim(),
+        stats: document.getElementById('conn-stats').value.trim()
+      };
+
+      if (!b.items) b.items = [];
+      if (isEditing) {
+        const i = b.items.findIndex(c => c.id === connId);
+        if (i !== -1) b.items[i] = payload;
+      } else {
+        b.items.push(payload);
+      }
+
+      saveState();
+      renderColumns();
+      closeConnectionModal();
+      showToast(isEditing ? 'Connection updated' : 'Connection added');
+    }
+
+    function removeConnection(col, blockId, connId) {
+      const b = appState.columns[col].find(x => x.id === blockId);
+      if (!b || !b.items) return;
+      b.items = b.items.filter(c => c.id !== connId);
+      saveState();
+      renderColumns();
+      showToast('Connection removed');
+    }
+
+    // =========================================================================
+    // ACTIVITY WIDGET & CLOCK CONTROLS
+    // =========================================================================
+    function formatClockTime(date, use24h) {
+      return date.toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: !use24h
+      });
+    }
+
+    function formatElapsed(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function cycleActivity() {
+      activityIndex = (activityIndex + 1) % ACTIVITIES.length;
+      activitySeconds = 12;
+      renderColumns();
+    }
+
+    function selectActivity(i) {
+      activityIndex = i;
+      activitySeconds = 12;
+      renderColumns();
+    }
+
+    // =========================================================================
+    // DRAWER, EDIT MODE, AVATAR & WALLPAPER HANDLERS
+    // =========================================================================
+    function toggleEditMode() {
+      appState.settings.editMode = !appState.settings.editMode;
+      saveState();
+      applyAllStateToUI();
+      showToast(appState.settings.editMode ? 'Edit Mode: ON' : 'Edit Mode: OFF');
+    }
+
+    function openCustomizeDrawer() {
+      syncDrawerInputs();
+      const drawer = document.getElementById('customizeDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      drawer.classList.remove('translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100');
+    }
+
+    function closeCustomizeDrawer() {
+      const drawer = document.getElementById('customizeDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+    }
+
+    function setAccent(key) {
+      appState.settings.accent = key;
+      saveState();
+      applyAllStateToUI();
+    }
+
+    function setOnlineStatus(st) {
+      appState.settings.onlineStatus = st;
+      saveState();
+      applyAllStateToUI();
+    }
+
+    function applyAvatarUrl() {
+      const input = document.getElementById('url-avatar');
+      if (!input) return;
+      const val = input.value.trim();
+      appState.profile.avatarUrl = val;
+      saveState();
+      applyAllStateToUI();
+      showToast(val ? 'Avatar updated' : 'Avatar reset to default');
+    }
+
+    function handleAvatarFile(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      appState.profile.avatarUrl = URL.createObjectURL(file);
+      document.getElementById('url-avatar').value = '';
+      saveState();
+      applyAllStateToUI();
+      showToast('Local avatar loaded (preview only)');
+    }
+
+    function applyBgMediaUrl() {
+      const val = document.getElementById('inputBgMediaUrl').value.trim();
+      appState.settings.bgMediaUrl = val;
+      appState.settings.bgMediaType = /\.(mp4|webm|ogg)(\?.*)?$/i.test(val) ? 'video' : 'image';
+      saveState();
+      applyAllStateToUI();
+      showToast(val ? 'Background wallpaper updated' : 'Background cleared');
+    }
+
+    function handleBgMediaFile(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      appState.settings.bgMediaUrl = URL.createObjectURL(file);
+      appState.settings.bgMediaType = file.type.startsWith('video/') ? 'video' : 'image';
+      document.getElementById('inputBgMediaUrl').value = '';
+      saveState();
+      applyAllStateToUI();
+      showToast('Local wallpaper loaded (preview only)');
+    }
+
+    function clearBgMedia() {
+      appState.settings.bgMediaUrl = '';
+      document.getElementById('inputBgMediaUrl').value = '';
+      saveState();
+      applyAllStateToUI();
+      showToast('Background media cleared');
+    }
+
+    // =========================================================================
+    // EXPORT READY-TO-UPLOAD index.html FOR GITHUB PAGES
+    // =========================================================================
+    function exportForGitHub() {
+      try {
+        const exportState = JSON.parse(JSON.stringify(appState));
+        // Always default to clean public view (Edit Mode OFF) for visitors
+        exportState.settings.editMode = false;
+
+        let hadLocalUploads = false;
+        const cleanUrl = (u) => {
+          if (u && u.startsWith('blob:')) {
+            hadLocalUploads = true;
+            return '';
+          }
+          return u || '';
+        };
+
+        exportState.profile.avatarUrl = cleanUrl(exportState.profile.avatarUrl);
+        exportState.settings.bgMediaUrl = cleanUrl(exportState.settings.bgMediaUrl);
+        ['left', 'right'].forEach(col => {
+          exportState.columns[col].forEach(b => {
+            if ('mediaUrl' in b) b.mediaUrl = cleanUrl(b.mediaUrl);
+            if ('mediaUrl1' in b) b.mediaUrl1 = cleanUrl(b.mediaUrl1);
+            if ('mediaUrl2' in b) b.mediaUrl2 = cleanUrl(b.mediaUrl2);
+          });
+        });
+
+        const docClone = document.documentElement.cloneNode(true);
+        // Strip any preview-injected scripts so the GitHub export is 100% clean
+        docClone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
+
+        const clonedBody = docClone.querySelector('body');
+        if (clonedBody) clonedBody.classList.remove('edit-mode-on');
+
+        const clonedDrawer = docClone.querySelector('#customizeDrawer');
+        if (clonedDrawer) clonedDrawer.classList.add('translate-x-full');
+
+        const clonedBackdrop = docClone.querySelector('#drawerBackdrop');
+        if (clonedBackdrop) {
+          clonedBackdrop.classList.add('opacity-0', 'pointer-events-none');
+          clonedBackdrop.classList.remove('opacity-100');
+        }
+
+        ['#blockPickerModal', '#editBlockModal', '#connectionModal'].forEach(sel => {
+          const m = docClone.querySelector(sel);
+          if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+          }
+        });
+
+        const safeJson = JSON.stringify(exportState, null, 2).replace(/<\/script/gi, '<\\/script');
+        let html = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        html = html.replace(
+          /\/\*__EXPORT_STATE_START__\*\/[\s\S]*?\/\*__EXPORT_STATE_END__\*\//,
+          `/*__EXPORT_STATE_START__*/\n    const BAKED_STATE = ${safeJson};\n    /*__EXPORT_STATE_END__*/`
+        );
+
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        if (hadLocalUploads) {
+          showToast('Downloaded index.html! Tip: Use filenames (e.g. avatar.gif) for local files.');
+        } else {
+          showToast('Downloaded index.html — ready to upload to GitHub!');
+        }
+      } catch (err) {
+        showToast('Export failed — try again');
+      }
+    }
+
+    // =========================================================================
+    // WIRE UP DRAWER INPUT LISTENERS
+    // =========================================================================
+    function bindDrawerEvents() {
+      document.getElementById('inputUsername').addEventListener('input', e => {
+        appState.profile.username = e.target.value;
+        saveState();
+        document.getElementById('headerUsername').textContent = e.target.value || 'Tosse';
+      });
+      document.getElementById('inputBio').addEventListener('input', e => {
+        appState.profile.bio = e.target.value;
+        saveState();
+        document.getElementById('headerBio').textContent = e.target.value;
+      });
+      document.getElementById('toggleShowLocation').addEventListener('change', e => {
+        appState.profile.showLocation = e.target.checked;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('selectFlag').addEventListener('change', e => {
+        appState.profile.flag = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('inputCustomFlag').addEventListener('input', e => {
+        appState.profile.customFlag = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('inputLocation').addEventListener('input', e => {
+        appState.profile.location = e.target.value;
+        saveState();
+        document.getElementById('headerLocation').textContent = e.target.value;
+      });
+      document.getElementById('selectHandlePlatform').addEventListener('change', e => {
+        appState.profile.handlePlatform = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('inputHandle').addEventListener('input', e => {
+        appState.profile.handle = e.target.value;
+        saveState();
+        document.getElementById('headerHandleText').textContent = e.target.value || '@purpanurp';
+      });
+      document.getElementById('inputHandleUrl').addEventListener('input', e => {
+        appState.profile.handleUrl = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('selectBgEffect').addEventListener('change', e => {
+        appState.settings.bgEffect = e.target.value;
+        saveState();
+        initBgParticles();
+      });
+      document.getElementById('sliderBgDim').addEventListener('input', e => {
+        appState.settings.bgDim = Number(e.target.value);
+        document.getElementById('bgDimVal').textContent = `${e.target.value}%`;
+        saveState();
+        applyBgMediaToDOM();
+      });
+      document.getElementById('sliderBgBlur').addEventListener('input', e => {
+        appState.settings.bgBlur = Number(e.target.value);
+        document.getElementById('bgBlurVal').textContent = `${e.target.value}px`;
+        saveState();
+        applyBgMediaToDOM();
+      });
+      document.getElementById('inputBlockBorderColor').addEventListener('input', e => {
+        appState.settings.blockBorderColor = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('toggleTransparentOutlines').addEventListener('change', e => {
+        appState.settings.transparentOutlines = e.target.checked;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('inputBlockTitleColor').addEventListener('input', e => {
+        appState.settings.blockTitleColor = e.target.value;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('toggleTransparentTitles').addEventListener('change', e => {
+        appState.settings.transparentTitles = e.target.checked;
+        saveState();
+        applyAllStateToUI();
+      });
+      document.getElementById('sliderBlockOpacity').addEventListener('input', e => {
+        appState.settings.blockOpacity = Number(e.target.value);
+        document.getElementById('blockOpacityVal').textContent = `${e.target.value}%`;
+        saveState();
+        applyAllStateToUI();
+      });
+    }
+
+    // =========================================================================
+    // 7 ANIMATED BACKGROUND EFFECTS + DEFAULT MONOCHROME INK CANVASES
+    // =========================================================================
+    const bgCanvas = document.getElementById('bgEffectCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgItems = [];
+    let matrixDrops = [];
+    let animTime = 0;
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      initBgParticles();
+    }
+
+    function initBgParticles() {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+      bgItems = [];
+      for (let i = 0; i < 75; i++) {
+        bgItems.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          size: Math.random() * 2 + 0.6,
+          alpha: Math.random() * 0.55 + 0.15,
+          speed: Math.random() * 1.6 + 0.6
+        });
+      }
+      const cols = Math.floor(w / 18);
+      matrixDrops = Array.from({ length: cols }, () => Math.random() * -50);
+    }
+
+    function drawBackgroundEffect() {
+      const mode = appState ? (appState.settings.bgEffect || 'particles') : 'particles';
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+
+      if (mode === 'none') {
+        bgCtx.clearRect(0, 0, w, h);
+        return;
+      }
+
+      if (mode === 'matrix') {
+        bgCtx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+        bgCtx.fillRect(0, 0, w, h);
+        bgCtx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        bgCtx.font = '12px JetBrains Mono, monospace';
+        const chars = '01アイウエオカキクケコ';
+        for (let i = 0; i < matrixDrops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          bgCtx.fillText(text, i * 18, matrixDrops[i] * 18);
+          if (matrixDrops[i] * 18 > h && Math.random() > 0.975) matrixDrops[i] = 0;
+          matrixDrops[i] += 0.6;
+        }
+        return;
+      }
+
+      bgCtx.clearRect(0, 0, w, h);
+
+      if (mode === 'particles') {
+        bgItems.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy - 0.15;
+          if (p.y < 0) p.y = h;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          bgCtx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          bgCtx.fill();
+        });
+      } else if (mode === 'rain') {
+        bgCtx.strokeStyle = 'rgba(220, 220, 220, 0.22)';
+        bgCtx.lineWidth = 1;
+        bgItems.forEach(p => {
+          p.y += p.speed * 7;
+          p.x -= 0.7;
+          if (p.y > h) { p.y = -20; p.x = Math.random() * w; }
+          bgCtx.beginPath();
+          bgCtx.moveTo(p.x, p.y);
+          bgCtx.lineTo(p.x - 2, p.y + 14);
+          bgCtx.stroke();
+        });
+      } else if (mode === 'embers') {
+        const accentHex = ACCENTS[appState.settings.accent] || '#e11d48';
+        bgItems.forEach(p => {
+          p.y -= p.speed * 0.9;
+          p.x += Math.sin(animTime * 0.02 + p.y * 0.02) * 0.5;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          bgCtx.fillStyle = accentHex;
+          bgCtx.globalAlpha = p.alpha;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.size * 1.1, 0, Math.PI * 2);
+          bgCtx.fill();
+          bgCtx.globalAlpha = 1;
+        });
+      } else if (mode === 'constellation') {
+        bgItems.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          bgCtx.fillStyle = 'rgba(255,255,255,0.45)';
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+          bgCtx.fill();
+          for (let j = i + 1; j < bgItems.length; j++) {
+            const q = bgItems[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 110) {
+              bgCtx.strokeStyle = `rgba(255,255,255,${0.14 * (1 - dist / 110)})`;
+              bgCtx.lineWidth = 0.7;
+              bgCtx.beginPath();
+              bgCtx.moveTo(p.x, p.y);
+              bgCtx.lineTo(q.x, q.y);
+              bgCtx.stroke();
+            }
+          }
+        });
+      } else if (mode === 'starfield') {
+        const cx = w / 2, cy = h / 2;
+        bgItems.forEach(p => {
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          p.x += dx * 0.012;
+          p.y += dy * 0.012;
+          if (p.x < 0 || p.x > w || p.y < 0 || p.y > h) {
+            p.x = cx + (Math.random() - 0.5) * 80;
+            p.y = cy + (Math.random() - 0.5) * 80;
+          }
+          bgCtx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+          bgCtx.fillRect(p.x, p.y, p.size, p.size);
+        });
+      } else if (mode === 'snow') {
+        bgItems.forEach(p => {
+          p.y += p.speed * 0.7;
+          p.x += Math.sin(animTime * 0.015 + p.size * 5) * 0.4;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+          bgCtx.fillStyle = `rgba(255,255,255,${p.alpha * 0.75})`;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.size * 1.2, 0, Math.PI * 2);
+          bgCtx.fill();
+        });
+      }
+    }
+
+    // Draw default monochrome ink avatar & showcase canvases
+    function drawInkCanvases(t) {
+      const av = document.getElementById('headerAvatarFallback');
+      if (av && !av.classList.contains('hidden')) {
+        const ctx = av.getContext('2d');
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, 110, 110);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(55, 50, 28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#e5e5e5';
+        ctx.font = '600 28px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('T', 55, 52);
+        ctx.strokeStyle = ACCENTS[appState.settings.accent] || '#e5e5e5';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(28, 76);
+        ctx.lineTo(82, 26);
+        ctx.stroke();
+      }
+
+      document.querySelectorAll('canvas[data-ink-canvas]').forEach(c => {
+        const type = c.getAttribute('data-ink-canvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        ctx.fillStyle = '#030303';
+        ctx.fillRect(0, 0, w, h);
+
+        if (type === 'main') {
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255,255,255,${0.18 + i * 0.12})`;
+            ctx.lineWidth = 2 - i * 0.3;
+            for (let x = 0; x <= w; x += 12) {
+              const y = h * 0.45 + Math.sin(x * 0.012 + t * 0.02 + i * 1.3) * (34 + i * 10);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.48, 56, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.font = '11px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('MONOCHROME INK // UPLOAD YOUR GIF VIA EDIT (✎)', w / 2, h - 24);
+        } else if (type === 'eye') {
+          const cx = w / 2, cy = h / 2 - 4;
+          ctx.strokeStyle = '#e5e5e5';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx - 32, cy);
+          ctx.quadraticCurveTo(cx, cy - 18, cx + 32, cy);
+          ctx.quadraticCurveTo(cx, cy + 12, cx - 32, cy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e5e5e5';
+          ctx.beginPath();
+          ctx.arc(cx, cy - 1, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          const tearY = cy + 12 + ((t * 0.5) % 28);
+          ctx.fillStyle = ACCENTS[appState.settings.accent] || '#e11d48';
+          ctx.beginPath();
+          ctx.arc(cx + 2, tearY, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (type === 'wave') {
+          for (let j = 0; j < 3; j++) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255,255,255,${0.2 + j * 0.18})`;
+            ctx.lineWidth = 1.2;
+            for (let x = 0; x <= w; x += 8) {
+              const y = h / 2 + Math.sin(x * 0.03 + t * 0.04 + j) * (16 + j * 6);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+      });
+    }
+
+    function animate() {
+      animTime++;
+      drawBackgroundEffect();
+      drawInkCanvases(animTime);
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      appState = loadState();
+      bindDrawerEvents();
+      resizeBgCanvas();
+      applyAllStateToUI();
+
+      window.addEventListener('resize', resizeBgCanvas);
+
+      // Tick live activity timer & live clock widgets every second
+      setInterval(() => {
+        activitySeconds++;
+        document.querySelectorAll('[data-activity-timer]').forEach(el => {
+          el.textContent = `${formatElapsed(activitySeconds)} elapsed`;
+        });
+        const now = new Date();
+        document.querySelectorAll('[data-live-clock]').forEach(el => {
+          el.textContent = formatClockTime(now, el.getAttribute('data-live-clock') === '24');
+        });
+      }, 1000);
+
+      animate();
+    };
+  </script>
+
+</body></html>
