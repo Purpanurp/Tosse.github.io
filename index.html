@@ -154,8 +154,8 @@
     <header class="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-7 mb-7 border-b border-[#161616]">
       <!-- Sharp Square 110x110 Avatar -->
       <div class="relative shrink-0 w-[110px] h-[110px] bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden group">
-        <img id="headerAvatarImg" src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/64ffc3dc-e1ce-4aac-9f43-2089125d81e3" alt="Avatar" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('headerAvatarFallback').classList.remove('hidden');">
-        <canvas id="headerAvatarFallback" width="110" height="110" class="w-full h-full block hidden"></canvas>
+        <img id="headerAvatarImg" src="femalebaw.jpg" alt="Avatar" class="w-full h-full object-cover hidden" onerror="this.classList.add('hidden'); document.getElementById('headerAvatarFallback').classList.remove('hidden');">
+        <canvas id="headerAvatarFallback" width="110" height="110" class="w-full h-full block"></canvas>
         <!-- Quick Edit Overlay (only in Edit Mode) -->
         <button type="button" onclick="openCustomizeDrawer()" class="edit-only absolute inset-0 bg-black/75 items-center justify-center text-[10px] font-mono uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition cursor-pointer">
           Change
@@ -221,7 +221,7 @@
         </div>
       
             <div class="relative bg-black">
-              <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/e755b459-0f9c-48ad-8d8e-beb4af052106" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
+              <img src="Mangagirlstema3by2.jpeg" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
               
             </div>
           </section>
@@ -237,7 +237,7 @@
         </div>
       
             <div class="relative bg-black">
-              <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/3a78c55f-d431-4346-8cc4-bc15bf65aed5" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
+              <img src="bnwgirl.jpg" alt="Artwork Showcase" class="w-full max-h-[540px] object-cover block">
               
             </div>
           </section>
@@ -365,7 +365,7 @@
       
             <div class="bg-black">
               <div class="w-full aspect-square overflow-hidden bg-black ">
-                <img src="blob:https://67iuiumz98vcvde7j7a6gytg7eusc3hjnq8e8nqarb0ji3o727-h1045175073.scf.usercontent.goog/716c234b-ee29-409d-97c7-a9b6f4a0e39c" alt="Square Showcase" class="w-full h-full object-cover block">
+                <img src="1697940921_new_haise.gif" alt="Square Showcase" class="w-full h-full object-cover block">
               </div>
             </div>
           </section>
@@ -387,7 +387,7 @@
       
             <div class="p-4 flex items-center justify-between gap-3">
               <div>
-                <div data-live-clock="12" class="text-xl sm:text-2xl font-mono tracking-tight text-white leading-none">03:30:43 PM</div>
+                <div data-live-clock="12" class="text-xl sm:text-2xl font-mono tracking-tight text-white leading-none">03:32:24 PM</div>
                 <div data-live-date="" class="text-[11px] font-mono text-steamMuted mt-1.5">Mon, Dec 21, 2026</div>
               </div>
               <div class="text-right">
@@ -764,7 +764,7 @@
   <div id="editBlockModal" class="fixed inset-0 bg-black/80 z-50 items-center justify-center p-4 hidden">
     <div class="w-full max-w-md bg-[#080808] border border-[#242424] rounded-[2px] overflow-hidden">
       <div class="flex items-center justify-between px-4 py-3 border-b border-[#1a1a1a]">
-        <h3 id="editBlockModalTitle" class="text-xs font-mono uppercase tracking-widest text-white">Edit Artwork Showcase</h3>
+        <h3 id="editBlockModalTitle" class="text-xs font-mono uppercase tracking-widest text-white">Edit Square Showcase</h3>
         <button type="button" onclick="closeEditBlockModal()" class="text-steamGray hover:text-white cursor-pointer">✕</button>
       </div>
       <div id="editBlockModalBody" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
@@ -774,20 +774,34 @@
         </label>
         <div>
           <label class="block text-xs text-steamGray mb-1">Block Title</label>
-          <input id="eb-title" type="text" value="Artwork Showcase" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+          <input id="eb-title" type="text" value="Square Showcase" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
         </div>
       
           <div>
-            <label class="block text-xs text-steamGray mb-1">GIF / Image URL or Filename (blank = default ink canvas)</label>
-            <input id="eb-mediaUrl" type="text" value="" placeholder="https://... or artwork.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+            <label class="block text-xs text-steamGray mb-1">Square Image / GIF URL or Filename</label>
+            <input id="eb-mediaUrl" type="text" value="" placeholder="https://... or square.gif" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
           </div>
           <label class="block text-center py-2 bg-[#0e0e0e] border border-dashed border-[#2c2c2c] text-[11px] text-steamGray hover:text-white cursor-pointer">
-            Upload Local GIF / Image (Preview)
+            Upload Local Image / GIF (Preview)
             <input type="file" accept="image/*" class="hidden" onchange="stageBlockFile(event, 'mediaUrl')">
           </label>
-          <div>
-            <label class="block text-xs text-steamGray mb-1">Caption (optional)</label>
-            <input id="eb-caption" type="text" value="monochrome // ink drift" class="w-full px-3 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-steamGray mb-1">Square Size</label>
+              <select id="eb-size" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+                <option value="full" selected="">Full Column Width</option>
+                <option value="medium">Medium Square</option>
+                <option value="compact">Compact Square</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-steamGray mb-1">Alignment</label>
+              <select id="eb-align" class="w-full px-2.5 py-1.5 bg-[#0c0c0c] border border-[#242424] text-xs text-white rounded-[2px]">
+                <option value="center" selected="">Center</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+              </select>
+            </div>
           </div>
         </div>
       <div class="flex justify-end gap-2 px-4 py-3 border-t border-[#1a1a1a]">
@@ -845,8 +859,8 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#0d0d0d] border border-[#2b2b2b] text-xs font-mono text-white rounded-[2px] shadow-2xl flex items-center gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
-    <span id="toastText">Block updated</span>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#0d0d0d] border border-[#2b2b2b] text-xs font-mono text-white rounded-[2px] shadow-2xl flex items-center gap-3 transition-all duration-200 opacity-100 translate-y-0">
+    <span id="toastText">Avatar updated</span>
     <button id="toastUndoBtn" type="button" onclick="undoLastDelete()" class="px-2 py-0.5 bg-white text-black text-[10px] font-bold uppercase rounded-[2px] cursor-pointer hidden">Undo</button>
   </div>
 
@@ -868,7 +882,7 @@
     "handlePlatform": "steam",
     "handle": "Tosse",
     "handleUrl": "https://steamcommunity.com/id/Purpanurp",
-    "avatarUrl": ""
+    "avatarUrl": "femalebaw.jpg"
   },
   "settings": {
     "editMode": false,
@@ -900,7 +914,7 @@
         "type": "artwork",
         "title": "Artwork Showcase",
         "showTitleBar": false,
-        "mediaUrl": "",
+        "mediaUrl": "Mangagirlstema3by2.jpeg",
         "caption": ""
       },
       {
@@ -908,7 +922,7 @@
         "type": "artwork",
         "title": "Artwork Showcase",
         "showTitleBar": false,
-        "mediaUrl": "",
+        "mediaUrl": "bnwgirl.jpg",
         "caption": ""
       },
       {
@@ -952,7 +966,7 @@
         "type": "square_image",
         "title": "Square Showcase",
         "showTitleBar": false,
-        "mediaUrl": "",
+        "mediaUrl": "1697940921_new_haise.gif",
         "size": "full",
         "align": "center"
       },
