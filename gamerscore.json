@@ -1,5 +1,21 @@
 {
   "gamertag": "Purpanurp",
   "gamerscore": 158655,
-  "updatedAt": "2026-12-27T02:09:11.263Z"
+  "recentGame": {
+    "titleId": "222473492",
+    "name": "Cyberpunk 2077",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.35214.63407868131364914.05e7cc4d-03d0-4225-b61b-a185d63972ae.1386a3dc-c089-4abb-a831-dbaf26ece1eb",
+    "lastPlayedAt": "2026-12-26T20:11:10.7635502Z",
+    "currentGamerscore": 970,
+    "totalGamerscore": 1455,
+    "progressPercentage": 66
+  },
+  "latestAchievement": {
+    "name": "Temperance",
+    "gameName": "Cyberpunk 2077",
+    "gamerscore": 30,
+    "unlockedAt": "2023-10-10T00:23:29.3730000Z",
+    "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsd0udJvzVSGHqFD86Z5BHPF4HAqVm0srGPBaFM_xmxVh4PvoqyCJRBja0OewSm5jlkvz.yuMWbYCHDGlU8CHf6fdfY06_9i6HTQQ.NtK3Qn_i"
+  },
+  "updatedAt": "2026-12-27T03:58:02.678Z"
 }
