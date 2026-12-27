@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" style="--accent: #e5e5e5; --block-border: #ffffff; --block-title: #8f98a0; --block-bg-alpha: 0.07;"><head>
+<html lang="en" class="dark" style="--accent: #e5e5e5; --block-border: #ffffff; --block-title: #8f98a0; --block-bg-alpha: 0.42;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tosse // Profile</title>
@@ -84,6 +84,8 @@
     /* Modular Block Styling controlled by CSS Variables */
     .mod-block {
       background-color: rgba(8, 8, 8, var(--block-bg-alpha));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--block-border);
       border-radius: 2px;
       position: relative;
@@ -184,7 +186,7 @@
           <!-- Header Handle Pill (Multi-Platform) -->
           <button id="headerHandleBtn" type="button" onclick="handleHeaderPillClick()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0b0b0b] hover:bg-[#151515] border border-[#222222] hover:border-[#383838] rounded-[2px] text-[11px] font-mono text-[#c9d1d9] transition cursor-pointer">
             <span id="headerHandleIcon" class="w-3.5 h-3.5 flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.35 2.21a2.84 2.84 0 0 1 1.61-.5c.09 0 .18.01.26.02l2.4-3.48v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.42 2.44c.01.08.02.15.02.23a2.84 2.84 0 0 1-5.64.48L2.2 14.5A10 10 0 1 0 12 2zm-3.7 13.73a2.14 2.14 0 1 0 2.14-2.14c-.08 0-.16.01-.24.02l1.24.51a1.57 1.57 0 1 1-1.21 2.9l-1.26-.52a2.12 2.12 0 0 0-.67-.77zm7.14-6.43a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.89-1.89z"></path></svg></span>
-            <span id="headerHandleText">Tosse</span>
+            <span id="headerHandleText">Steam</span>
             <span id="headerHandleArrow" class="text-[10px] text-steamGray">↗</span>
           </button>
         </div>
@@ -238,7 +240,7 @@
     <footer class="mt-14 pt-6 border-t border-[#141414] flex items-center justify-between text-[11px] font-mono text-steamMuted select-none">
       <!-- Hidden Edit Mode Toggle -->
       <button id="footerEditToggle" type="button" onclick="toggleEditMode()" title="Toggle Edit Mode" class="hover:text-[#a3a3a3] transition cursor-pointer tracking-wide text-[#a3a3a3]">
-        tosse.dev
+        purpanurp.github.io
       </button>
 
       <!-- Hidden Customize Drawer Trigger -->
@@ -442,9 +444,9 @@
 
         <div>
           <div class="flex justify-between text-[10px] font-mono text-steamMuted mb-1">
-            <span>Block Background Opacity</span><span id="blockOpacityVal">7%</span>
+            <span>Block Background Opacity</span><span id="blockOpacityVal">42%</span>
           </div>
-          <input id="sliderBlockOpacity" type="range" min="0" max="100" value="78" class="w-full accent-white cursor-pointer">
+          <input id="sliderBlockOpacity" type="range" min="0" max="100" value="42" class="w-full accent-white cursor-pointer">
         </div>
       </section>
 
@@ -671,7 +673,7 @@
     "customFlag": "",
     "location": "United States",
     "handlePlatform": "steam",
-    "handle": "Tosse",
+    "handle": "Steam",
     "handleUrl": "https://steamcommunity.com/id/Purpanurp",
     "avatarUrl": "pfp.jpg"
   },
@@ -688,7 +690,7 @@
     "transparentOutlines": true,
     "blockTitleColor": "#8f98a0",
     "transparentTitles": false,
-    "blockOpacity": 7
+    "blockOpacity": 42
   },
   "columns": {
     "left": [
@@ -896,17 +898,24 @@
         if (Number.isFinite(Number(recent.currentGamerscore)) && Number.isFinite(Number(recent.totalGamerscore)) && recent.totalGamerscore > 0) {
           parts.push(`[G] ${Number(recent.currentGamerscore).toLocaleString('en-US')} / ${Number(recent.totalGamerscore).toLocaleString('en-US')}`);
         }
-        if (Number.isFinite(Number(recent.progressPercentage))) {
-          parts.push(`${Number(recent.progressPercentage)}%`);
+        const pctRaw = Number(recent.progressPercentage);
+        const hasPct = recent.progressPercentage !== null && Number.isFinite(pctRaw);
+        const pct = hasPct ? Math.max(0, Math.min(100, pctRaw)) : null;
+        if (hasPct) {
+          parts.push(`${pct}%`);
         }
         const metaLine = parts.length ? parts.join(' • ') : (formatShortDate(recent.lastPlayedAt) || 'Played recently');
+        const progressBar = hasPct
+          ? `<div class="mt-1.5 h-0.5 w-full bg-[#1f1f1f] rounded-full overflow-hidden"><div class="h-full bg-[#e5e5e5] rounded-full" style="width:${pct}%"></div></div>`
+          : '';
         rows.push(`
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
             ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="" class="w-8 h-8 rounded-[2px] object-cover border border-[#222] shrink-0" loading="lazy" onerror="this.style.display='none'">` : ''}
             <div class="min-w-0 flex-1">
               <div class="text-[9px] font-mono uppercase tracking-wider text-steamMuted">Last Played</div>
               <div class="text-[11px] text-[#e5e5e5] truncate">${escapeHtml(recent.name)}</div>
               <div class="text-[10px] font-mono text-steamMuted flex items-center flex-wrap">${formatConnectionMeta(metaLine)}</div>
+              ${progressBar}
             </div>
           </div>
         `);
@@ -921,7 +930,7 @@
         const when = formatShortDate(ach.unlockedAt);
         if (when) parts.push(when);
         rows.push(`
-          <div class="flex items-center gap-2 min-w-0${rows.length ? ' pt-2 border-t border-[#161616]' : ''}">
+          <div class="flex items-center gap-2.5 min-w-0${rows.length ? ' pt-2.5 border-t border-[#181818]' : ''}">
             ${achImg ? `<img src="${escapeHtml(achImg)}" alt="" class="w-8 h-8 rounded-[2px] object-cover border border-[#222] shrink-0" loading="lazy" onerror="this.style.display='none'">` : ''}
             <div class="min-w-0 flex-1">
               <div class="text-[9px] font-mono uppercase tracking-wider text-steamMuted">Latest Achievement</div>
@@ -962,20 +971,20 @@
       const parts = [];
       if (Number.isFinite(Number(data.gameCount)) && data.gameCount !== null) {
         const count = Number(data.gameCount);
-        parts.push(`${count.toLocaleString('en-US')} ${count === 1 ? 'Game' : 'Games'}`);
+        parts.push(`<span class="whitespace-nowrap">${count.toLocaleString('en-US')} ${count === 1 ? 'Game' : 'Games'}</span>`);
       }
       if (Number.isFinite(Number(data.level)) && data.level !== null) {
-        parts.push(`Level ${Number(data.level)}`);
+        parts.push(`<span class="whitespace-nowrap">Lv ${Number(data.level)}</span>`);
       }
       if (Number.isFinite(Number(data.hoursPlayed2Weeks)) && data.hoursPlayed2Weeks > 0) {
-        parts.push(`${data.hoursPlayed2Weeks}h past 2w`);
+        parts.push(`<span class="whitespace-nowrap">${escapeHtml(String(data.hoursPlayed2Weeks))}h/2w</span>`);
       }
-      return parts.join(' • ');
+      return parts.join('<span class="mx-1 text-[#404448]"> • </span>');
     }
 
     function applyLiveSteam() {
       if (!liveSteam) return;
-      const statsText = formatLiveSteamStats(liveSteam);
+      const statsHtml = formatLiveSteamStats(liveSteam);
       const tooltip = liveSteam.updatedAt
         ? `Live Steam • Updated ${new Date(liveSteam.updatedAt).toLocaleString()}`
         : 'Steam Profile';
@@ -993,8 +1002,8 @@
         if (liveSteam.memberSince) el.textContent = `Member since ${liveSteam.memberSince}`;
       });
       document.querySelectorAll('[data-live-steam-stats]').forEach(el => {
-        if (statsText) {
-          el.innerHTML = formatConnectionMeta(statsText);
+        if (statsHtml) {
+          el.innerHTML = statsHtml;
           el.title = tooltip;
         }
       });
@@ -1342,13 +1351,13 @@
 
       if (b.type === 'artwork') {
         const mediaContent = b.mediaUrl
-          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title)}" class="w-full max-h-[540px] object-cover block" />`
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title)}" class="w-full max-h-[540px] object-cover block" style="transform:scale(1.01)" />`
           : `<canvas data-ink-canvas="main" width="600" height="400" class="w-full h-[320px] sm:h-[400px] block bg-black"></canvas>`;
 
         return `
           <section class="mod-block overflow-hidden">
             ${headerHtml}
-            <div class="relative bg-black">
+            <div class="relative bg-black overflow-hidden">
               ${mediaContent}
               ${b.caption ? `<div class="px-4 py-2 text-[11px] font-mono text-steamMuted border-t border-[#141414]">${escapeHtml(b.caption)}</div>` : ''}
             </div>
@@ -1371,7 +1380,7 @@
         const alignClass = alignMap[b.align || 'center'] || 'justify-center';
         const isFull = (b.size || 'full') === 'full';
         const squareInner = b.mediaUrl
-          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title || '')}" class="w-full h-full object-cover block" />`
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="${escapeHtml(b.title || '')}" class="w-full h-full object-cover block grayscale" style="filter:grayscale(1) contrast(1.06)" />`
           : `<canvas data-ink-canvas="eye" width="300" height="300" class="w-full h-full block bg-black"></canvas>`;
 
         return `
@@ -1457,8 +1466,8 @@
                   <button type="button" onclick="removeConnection('${col}', '${b.id}', '${item.id}')" class="p-1 text-[10px] text-steamGray hover:text-[#e11d48] cursor-pointer" title="Delete">×</button>
                 </div>
               </div>
-              ${isLiveSteamProfile ? '<div data-live-steam-recent class="hidden mt-2.5 pt-2.5 border-t border-[#181818]"></div>' : ''}
-              ${isLiveXboxScore ? '<div data-live-xbox-recent class="hidden mt-2.5 pt-2.5 border-t border-[#181818] space-y-2"></div>' : ''}
+              ${isLiveSteamProfile ? '<div data-live-steam-recent class="hidden mt-3 pt-2.5 border-t border-[#181818]"></div>' : ''}
+              ${isLiveXboxScore ? '<div data-live-xbox-recent class="hidden mt-3 pt-2.5 border-t border-[#181818] space-y-2.5"></div>' : ''}
             </div>
           `;
         }).join('');
@@ -1569,40 +1578,40 @@
 
       if (b.type === 'pc_specs') {
         const specsRows = (b.specs || []).map(item => `
-          <div class="p-2.5 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">${escapeHtml(item.label)}</div>
-            <div class="text-xs text-[#e5e5e5] mt-0.5 truncate" title="${escapeHtml(item.value)}">${escapeHtml(item.value)}</div>
+          <div class="flex items-center justify-between gap-3 px-3 py-2 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[2px]">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted shrink-0">${escapeHtml(item.label)}</div>
+            <div class="text-xs text-[#e5e5e5] text-right">${escapeHtml(item.value)}</div>
           </div>
         `).join('');
 
         return `
           <section class="mod-block overflow-hidden">
             ${headerHtml}
-            <div class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${specsRows}</div>
+            <div class="p-3 space-y-1.5">${specsRows}</div>
           </section>
         `;
       }
 
       if (b.type === 'music_player') {
         const coverHtml = b.mediaUrl
-          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="" class="w-14 h-14 object-cover border border-[#242424] shrink-0" />`
-          : `<div class="w-14 h-14 bg-[#0f0f0f] border border-[#242424] flex items-center justify-center text-lg shrink-0">♫</div>`;
+          ? `<img src="${escapeHtml(b.mediaUrl)}" alt="" class="w-14 h-14 object-cover border border-[#242424] rounded-[2px] shrink-0" />`
+          : `<div class="w-14 h-14 bg-[#0f0f0f] border border-[#242424] rounded-[2px] flex items-center justify-center text-lg shrink-0">♫</div>`;
         const hasUrl = b.trackUrl && b.trackUrl.trim().length > 0;
 
         return `
           <section class="mod-block overflow-hidden">
             ${headerHtml}
-            <div class="p-4 flex items-center gap-3.5 ${hasUrl ? 'cursor-pointer hover:bg-[#0e0e0e] transition' : ''}" ${hasUrl ? `onclick="window.open('${escapeHtml(b.trackUrl.trim())}', '_blank', 'noopener,noreferrer')"` : ''}>
+            <div class="group/track p-4 flex items-center gap-3.5 ${hasUrl ? 'cursor-pointer hover:bg-[#0e0e0e]/80 transition' : ''}" ${hasUrl ? `onclick="window.open('${escapeHtml(b.trackUrl.trim())}', '_blank', 'noopener,noreferrer')"` : ''}>
               ${coverHtml}
               <div class="min-w-0 flex-1">
                 <div class="text-[10px] font-mono uppercase tracking-wider text-steamMuted">Pinned Track</div>
                 <div class="text-xs font-medium text-white truncate mt-0.5">${escapeHtml(b.trackTitle || 'Sextape')}</div>
                 <div class="text-[11px] text-steamGray truncate">${escapeHtml(b.artist || 'Deftones')}</div>
-                <div class="mt-2 h-1 w-full bg-[#1a1a1a] overflow-hidden rounded-full">
-                  <div class="h-full w-2/3 accent-bg"></div>
+                <div class="mt-2.5 h-0.5 w-full bg-[#1f1f1f] overflow-hidden rounded-full">
+                  <div class="h-full w-2/3 accent-bg rounded-full"></div>
                 </div>
               </div>
-              ${hasUrl ? '<span class="text-xs text-steamGray shrink-0">↗</span>' : ''}
+              ${hasUrl ? '<span class="self-center text-xs text-steamGray group-hover/track:text-white transition shrink-0">↗</span>' : ''}
             </div>
           </section>
         `;
