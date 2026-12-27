@@ -46,6 +46,7 @@ jobs:
               headers: {
                 'X-Authorization': apiKey,
                 'Accept': 'application/json',
+                'Accept-Language': 'en-US',
               },
             });
             if (!res.ok) {
