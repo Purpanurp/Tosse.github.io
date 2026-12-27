@@ -55,11 +55,24 @@ jobs:
             return res.json();
           }
 
+          function unwrapContent(data) {
+            if (!data || typeof data !== 'object') return data;
+            let inner = data.content ?? data;
+            if (typeof inner === 'string') {
+              const s = inner.trim();
+              if (s.startsWith('{') || s.startsWith('[')) {
+                try { inner = JSON.parse(s); } catch { /* keep string */ }
+              }
+            }
+            return inner;
+          }
+
           function pickRecentGame(titlesData) {
+            const inner = unwrapContent(titlesData);
             const titles =
-              titlesData?.content?.titles ??
+              inner?.titles ??
               titlesData?.titles ??
-              (Array.isArray(titlesData?.content) ? titlesData.content : null) ??
+              (Array.isArray(inner) ? inner : null) ??
               (Array.isArray(titlesData) ? titlesData : null);
             if (!Array.isArray(titles) || titles.length === 0) return null;
 
@@ -95,7 +108,8 @@ jobs:
           }
 
           function pickLatestAchievement(achData, gameName) {
-            const list = achData?.content?.achievements ?? achData?.achievements;
+            const inner = unwrapContent(achData);
+            const list = inner?.achievements ?? achData?.achievements ?? (Array.isArray(inner) ? inner : null);
             if (!Array.isArray(list) || list.length === 0) return null;
 
             const unlocked = list.filter((a) => {
@@ -167,10 +181,14 @@ jobs:
 
             try {
               const endpoints = [
+                ...(xuid ? [
+                  `https://api.xbl.io/v2/achievements/player/${encodeURIComponent(xuid)}`,
+                  `https://api.xbl.io/v2/titles/${encodeURIComponent(xuid)}`,
+                  `https://api.xbl.io/v2/player/titleHistory/${encodeURIComponent(xuid)}`,
+                ] : []),
                 'https://api.xbl.io/v2/achievements',
-                'https://api.xbl.io/v2/titles',
               ];
-              let lastKeys = '';
+              const notes = [];
               for (const ep of endpoints) {
                 try {
                   const titlesData = await fetchXbl(ep, apiKey);
@@ -180,15 +198,17 @@ jobs:
                     fetchedRecentTitleId = parsedGame.titleId || null;
                     break;
                   }
-                  const topKeys = titlesData && typeof titlesData === 'object' ? Object.keys(titlesData).join(',') : typeof titlesData;
-                  const innerKeys = titlesData?.content && typeof titlesData.content === 'object' ? Object.keys(titlesData.content).slice(0, 8).join(',') : typeof titlesData?.content;
-                  lastKeys = `${ep} keys=[${topKeys}] content=[${innerKeys}]`;
+                  const c = titlesData?.content;
+                  const sample = typeof c === 'string'
+                    ? c.slice(0, 60).replace(/\s+/g, ' ')
+                    : (c && typeof c === 'object' ? Object.keys(c).slice(0, 6).join(',') : typeof c);
+                  notes.push(`${ep.replace('https://api.xbl.io', '')}: code=${titlesData?.code ?? '?'} c=${sample}`);
                 } catch (innerErr) {
-                  lastKeys = `${ep} err=${innerErr.message}`;
+                  notes.push(`${ep.replace('https://api.xbl.io', '')}: ${String(innerErr.message).slice(0, 80)}`);
                 }
               }
-              if (!fetchedRecentTitleId && lastKeys) {
-                console.log(`::notice::No Xbox recent game parsed (${lastKeys})`);
+              if (!fetchedRecentTitleId && notes.length) {
+                console.log(`::notice::No Xbox recent game parsed | ${notes.join(' ; ')}`);
               }
             } catch (err) {
               console.log(`::warning::Could not fetch Xbox recent game: ${err.message}`);
