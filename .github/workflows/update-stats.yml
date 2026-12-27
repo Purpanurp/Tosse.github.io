@@ -56,7 +56,11 @@ jobs:
           }
 
           function pickRecentGame(titlesData) {
-            const titles = titlesData?.content?.titles ?? titlesData?.titles;
+            const titles =
+              titlesData?.content?.titles ??
+              titlesData?.titles ??
+              (Array.isArray(titlesData?.content) ? titlesData.content : null) ??
+              (Array.isArray(titlesData) ? titlesData : null);
             if (!Array.isArray(titles) || titles.length === 0) return null;
 
             const isRealGame = (t) => {
@@ -162,11 +166,29 @@ jobs:
             let fetchedRecentTitleId = null;
 
             try {
-              const titlesData = await fetchXbl('https://api.xbl.io/v2/titles', apiKey);
-              const parsedGame = pickRecentGame(titlesData);
-              if (parsedGame) {
-                recentGame = parsedGame;
-                fetchedRecentTitleId = parsedGame.titleId || null;
+              const endpoints = [
+                'https://api.xbl.io/v2/achievements',
+                'https://api.xbl.io/v2/titles',
+              ];
+              let lastKeys = '';
+              for (const ep of endpoints) {
+                try {
+                  const titlesData = await fetchXbl(ep, apiKey);
+                  const parsedGame = pickRecentGame(titlesData);
+                  if (parsedGame) {
+                    recentGame = parsedGame;
+                    fetchedRecentTitleId = parsedGame.titleId || null;
+                    break;
+                  }
+                  const topKeys = titlesData && typeof titlesData === 'object' ? Object.keys(titlesData).join(',') : typeof titlesData;
+                  const innerKeys = titlesData?.content && typeof titlesData.content === 'object' ? Object.keys(titlesData.content).slice(0, 8).join(',') : typeof titlesData?.content;
+                  lastKeys = `${ep} keys=[${topKeys}] content=[${innerKeys}]`;
+                } catch (innerErr) {
+                  lastKeys = `${ep} err=${innerErr.message}`;
+                }
+              }
+              if (!fetchedRecentTitleId && lastKeys) {
+                console.log(`::notice::No Xbox recent game parsed (${lastKeys})`);
               }
             } catch (err) {
               console.log(`::warning::Could not fetch Xbox recent game: ${err.message}`);
@@ -221,6 +243,8 @@ jobs:
           }
 
           main().catch((err) => {
+            const msg = String(err?.message || err).replace(/\r?\n/g, ' ');
+            console.log(`::error::Xbox sync failed: ${msg}`);
             console.error(err);
             process.exit(1);
           });
