@@ -807,6 +807,7 @@
     let toastTimer = null;
     let activityIndex = 3;
     let activitySeconds = 588;
+    let liveGamerscore = null;
 
     // Platform SVG Icons (crisp inline monochrome icons)
     function getPlatformIconSvg(platform, sizeClass = 'w-4 h-4') {
@@ -840,6 +841,33 @@
       const escaped = escapeHtml(str || '');
       const gamerscoreBadge = '<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[#8f98a0] text-[9px] font-sans font-bold leading-none text-[#e5e5e5] mr-1 shrink-0" title="Gamerscore">G</span>';
       return escaped.replace(/\[G\]/gi, gamerscoreBadge);
+    }
+
+    function applyLiveGamerscore() {
+      if (!liveGamerscore || !Number.isFinite(Number(liveGamerscore.gamerscore))) return;
+      const formatted = `[G] ${Number(liveGamerscore.gamerscore).toLocaleString('en-US')}`;
+      const tooltip = liveGamerscore.updatedAt
+        ? `Live Gamerscore • Updated ${new Date(liveGamerscore.updatedAt).toLocaleString()}`
+        : 'Live Gamerscore';
+      document.querySelectorAll('[data-live-gamerscore]').forEach(el => {
+        el.innerHTML = formatConnectionMeta(formatted);
+        el.title = tooltip;
+      });
+    }
+
+    async function fetchLiveGamerscore() {
+      try {
+        const cacheKey = Math.floor(Date.now() / 60000);
+        const res = await fetch(`./gamerscore.json?t=${cacheKey}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.gamerscore === 'number' && Number.isFinite(data.gamerscore)) {
+          liveGamerscore = data;
+          applyLiveGamerscore();
+        }
+      } catch (e) {
+        // Fallback to the baked Gamerscore value when offline or opened via file://
+      }
     }
 
     function uid(prefix = 'blk') {
@@ -1224,6 +1252,10 @@
             ? `onclick="window.open('${escapeHtml(item.url.trim())}', '_blank', 'noopener,noreferrer')"`
             : `onclick="copyTextToClipboard('${escapeHtml(item.name)}', 'Copied ${escapeHtml(item.platform)}')"`;
 
+          const isLiveXboxScore =
+            item.platform === 'xbox' &&
+            (item.id === 'c_xbox' || (liveGamerscore && (item.name || '').toLowerCase() === String(liveGamerscore.gamertag || '').toLowerCase()));
+
           return `
             <div class="group flex items-start justify-between gap-2 p-2.5 bg-[#0a0a0a] hover:bg-[#111111] border border-[#1a1a1a] hover:border-[#2e2e2e] rounded-[2px] transition">
               <div ${actionAttr} class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
@@ -1236,7 +1268,7 @@
                     ${hasUrl ? '<span class="text-[11px] text-steamGray group-hover:text-white leading-none">↗</span>' : ''}
                   </div>
                   ${item.sub ? `<div class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">${formatConnectionMeta(item.sub)}</div>` : ''}
-                  ${item.stats ? `<div class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">${formatConnectionMeta(item.stats)}</div>` : ''}
+                  ${(item.stats || isLiveXboxScore) ? `<div${isLiveXboxScore ? ' data-live-gamerscore="true"' : ''} class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">${formatConnectionMeta(item.stats || '')}</div>` : ''}
                 </div>
               </div>
               <div class="edit-only items-center gap-1 shrink-0">
@@ -1455,6 +1487,7 @@
         const list = appState.columns[col] || [];
         container.innerHTML = list.map((b, idx) => renderBlockHtml(col, idx, list.length, b)).join('');
       });
+      applyLiveGamerscore();
     }
 
     // =========================================================================
@@ -2501,6 +2534,7 @@
       bindDrawerEvents();
       resizeBgCanvas();
       applyAllStateToUI();
+      fetchLiveGamerscore();
 
       window.addEventListener('resize', resizeBgCanvas);
 
