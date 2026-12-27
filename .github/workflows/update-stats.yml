@@ -1,0 +1,416 @@
+name: Update Gaming Stats
+
+on:
+  schedule:
+    # Runs once every hour (well within OpenXBL 150 req/hr and Steam 100k req/day limits)
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gaming-stats
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest default branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Fetch Xbox Gamerscore and recent activity from OpenXBL
+        id: xbox
+        continue-on-error: true
+        env:
+          OPENXBL_API_KEY: ${{ secrets.OPENXBL_API_KEY }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+
+          function toHttps(url) {
+            if (!url || typeof url !== 'string') return null;
+            return url.replace(/^http:\/\//i, 'https://');
+          }
+
+          async function fetchXbl(url, apiKey) {
+            const res = await fetch(url, {
+              headers: {
+                'X-Authorization': apiKey,
+                'Accept': 'application/json',
+              },
+            });
+            if (!res.ok) {
+              const body = await res.text();
+              throw new Error(`OpenXBL request failed (${res.status}) for ${url}: ${body.slice(0, 240)}`);
+            }
+            return res.json();
+          }
+
+          function pickRecentGame(titlesData) {
+            const titles = titlesData?.content?.titles ?? titlesData?.titles;
+            if (!Array.isArray(titles) || titles.length === 0) return null;
+
+            const isRealGame = (t) => {
+              if (!t?.name) return false;
+              const type = String(t.type || '').toLowerCase();
+              if (type && type !== 'game') return false;
+              return true;
+            };
+
+            const candidates = titles.filter(isRealGame);
+            const list = candidates.length > 0 ? candidates : titles.filter((t) => t?.name);
+            if (list.length === 0) return null;
+
+            // Sort newest lastTimePlayed first
+            list.sort((a, b) => {
+              const ta = Date.parse(a?.titleHistory?.lastTimePlayed || 0) || 0;
+              const tb = Date.parse(b?.titleHistory?.lastTimePlayed || 0) || 0;
+              return tb - ta;
+            });
+
+            const t = list[0];
+            const ach = t.achievement || {};
+            return {
+              titleId: String(t.titleId || ''),
+              name: String(t.name),
+              imageUrl: toHttps(t.displayImage || t.images?.[0]?.url || null),
+              lastPlayedAt: t.titleHistory?.lastTimePlayed || null,
+              currentGamerscore: Number.isFinite(Number(ach.currentGamerscore)) ? Number(ach.currentGamerscore) : null,
+              totalGamerscore: Number.isFinite(Number(ach.totalGamerscore)) ? Number(ach.totalGamerscore) : null,
+              progressPercentage: Number.isFinite(Number(ach.progressPercentage)) ? Number(ach.progressPercentage) : null,
+            };
+          }
+
+          function pickLatestAchievement(achData, gameName) {
+            const list = achData?.content?.achievements ?? achData?.achievements;
+            if (!Array.isArray(list) || list.length === 0) return null;
+
+            const unlocked = list.filter((a) => {
+              const state = String(a?.progressState || '').toLowerCase();
+              const unlockedAt = a?.progression?.timeUnlocked;
+              return (state === 'achieved' || a?.unlocked === true) && unlockedAt && Date.parse(unlockedAt) > 0;
+            });
+            if (unlocked.length === 0) return null;
+
+            unlocked.sort((a, b) => Date.parse(b.progression.timeUnlocked) - Date.parse(a.progression.timeUnlocked));
+            const a = unlocked[0];
+            const gsReward = Array.isArray(a.rewards)
+              ? a.rewards.find((r) => String(r?.type || '').toLowerCase() === 'gamerscore')
+              : null;
+            const iconAsset = Array.isArray(a.mediaAssets)
+              ? a.mediaAssets.find((m) => String(m?.type || '').toLowerCase() === 'icon') || a.mediaAssets[0]
+              : null;
+
+            return {
+              name: String(a.name || ''),
+              gameName: String(gameName || a.titleAssociations?.[0]?.name || ''),
+              gamerscore: gsReward && Number.isFinite(Number(gsReward.value)) ? Number(gsReward.value) : null,
+              unlockedAt: a.progression?.timeUnlocked || null,
+              imageUrl: toHttps(iconAsset?.url || null),
+            };
+          }
+
+          async function main() {
+            const apiKey = (process.env.OPENXBL_API_KEY || '').trim();
+            if (!apiKey) {
+              console.log('::notice::OPENXBL_API_KEY secret is not set yet; skipping Gamerscore update.');
+              return;
+            }
+
+            const filePath = 'gamerscore.json';
+            let current = {
+              gamertag: 'Purpanurp',
+              gamerscore: 0,
+              recentGame: null,
+              latestAchievement: null,
+              updatedAt: null,
+            };
+            if (fs.existsSync(filePath)) {
+              current = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            }
+
+            const data = await fetchXbl('https://api.xbl.io/v2/account', apiKey);
+            const profileUsers = data?.content?.profileUsers ?? data?.profileUsers;
+            const profileUser = profileUsers?.[0];
+            const settings = profileUser?.settings;
+            if (!Array.isArray(settings)) {
+              throw new Error('Unexpected OpenXBL response shape: missing profileUsers[0].settings');
+            }
+
+            const getSetting = (id) => settings.find((s) => s.id === id)?.value;
+            const rawScore = getSetting('Gamerscore');
+            const gamertag = getSetting('Gamertag') || current.gamertag;
+            const xuid = profileUser?.id || profileUser?.hostId || null;
+            const gamerscore = Number(rawScore);
+
+            if (!Number.isInteger(gamerscore) || gamerscore < 0) {
+              throw new Error(`Invalid Gamerscore value received: ${JSON.stringify(rawScore)}`);
+            }
+
+            // Optional enrichment: recent game + latest achievement (never blocks Gamerscore sync)
+            let recentGame = current.recentGame ?? null;
+            let latestAchievement = current.latestAchievement ?? null;
+            let fetchedRecentTitleId = null;
+
+            try {
+              const titlesData = await fetchXbl('https://api.xbl.io/v2/titles', apiKey);
+              const parsedGame = pickRecentGame(titlesData);
+              if (parsedGame) {
+                recentGame = parsedGame;
+                fetchedRecentTitleId = parsedGame.titleId || null;
+              }
+            } catch (err) {
+              console.log(`::warning::Could not fetch Xbox recent game: ${err.message}`);
+            }
+
+            if (fetchedRecentTitleId) {
+              try {
+                let achData;
+                if (xuid) {
+                  try {
+                    achData = await fetchXbl(`https://api.xbl.io/v2/achievements/player/${encodeURIComponent(xuid)}/${encodeURIComponent(fetchedRecentTitleId)}`, apiKey);
+                  } catch {
+                    achData = await fetchXbl(`https://api.xbl.io/v2/achievements/title/${encodeURIComponent(fetchedRecentTitleId)}`, apiKey);
+                  }
+                } else {
+                  achData = await fetchXbl(`https://api.xbl.io/v2/achievements/title/${encodeURIComponent(fetchedRecentTitleId)}`, apiKey);
+                }
+                const parsedAch = pickLatestAchievement(achData, recentGame?.name);
+                if (parsedAch) {
+                  const prevTs = Date.parse(latestAchievement?.unlockedAt || 0) || 0;
+                  const nextTs = Date.parse(parsedAch.unlockedAt || 0) || 0;
+                  if (nextTs >= prevTs) latestAchievement = parsedAch;
+                }
+              } catch (err) {
+                console.log(`::warning::Could not fetch Xbox latest achievement: ${err.message}`);
+              }
+            }
+
+            const next = {
+              gamertag,
+              gamerscore,
+              recentGame,
+              latestAchievement,
+              updatedAt: current.updatedAt,
+            };
+
+            const changed =
+              next.gamerscore !== current.gamerscore ||
+              next.gamertag !== current.gamertag ||
+              JSON.stringify(next.recentGame) !== JSON.stringify(current.recentGame ?? null) ||
+              JSON.stringify(next.latestAchievement) !== JSON.stringify(current.latestAchievement ?? null) ||
+              !current.updatedAt;
+
+            if (!changed) {
+              console.log(`Xbox stats unchanged (${gamerscore.toLocaleString('en-US')}); skipping update.`);
+              return;
+            }
+
+            next.updatedAt = new Date().toISOString();
+            fs.writeFileSync(filePath, JSON.stringify(next, null, 2) + '\n');
+            console.log(`Updated gamerscore.json: ${gamerscore.toLocaleString('en-US')} (${gamertag}) • recent=${recentGame?.name ?? 'n/a'} • ach=${latestAchievement?.name ?? 'n/a'}`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Fetch Steam profile and recent game from Web API
+        id: steam
+        continue-on-error: true
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ vars.STEAM_ID }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+
+          async function fetchJson(url) {
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!res.ok) {
+              const body = await res.text();
+              throw new Error(`Steam API request failed (${res.status}) for ${url.split('?')[0]}: ${body.slice(0, 200)}`);
+            }
+            return res.json();
+          }
+
+          function formatMemberSince(unixSeconds) {
+            if (!Number.isFinite(unixSeconds) || unixSeconds <= 0) return null;
+            return new Date(unixSeconds * 1000).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+              timeZone: 'UTC',
+            });
+          }
+
+          async function main() {
+            const apiKey = (process.env.STEAM_API_KEY || '').trim();
+            if (!apiKey) {
+              console.log('::notice::STEAM_API_KEY secret is not set yet; skipping Steam update.');
+              return;
+            }
+
+            const filePath = 'steam.json';
+            let current = {
+              steamId: null,
+              vanityUrl: 'Purpanurp',
+              personaName: 'Tosse',
+              profileUrl: 'https://steamcommunity.com/id/Purpanurp',
+              memberSince: 'Nov 28, 2014',
+              gameCount: 136,
+              level: null,
+              hoursPlayed2Weeks: null,
+              recentGame: null,
+              updatedAt: null,
+            };
+            if (fs.existsSync(filePath)) {
+              current = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            }
+
+            const base = 'https://api.steampowered.com';
+            let steamId = (process.env.STEAM_ID || '').trim() || current.steamId;
+
+            if (!steamId) {
+              const vanity = encodeURIComponent(current.vanityUrl || 'Purpanurp');
+              const resolved = await fetchJson(`${base}/ISteamUser/ResolveVanityURL/v1/?key=${encodeURIComponent(apiKey)}&vanityurl=${vanity}`);
+              if (resolved?.response?.success === 1 && resolved?.response?.steamid) {
+                steamId = resolved.response.steamid;
+              } else {
+                throw new Error(`Could not resolve Steam vanity URL "${current.vanityUrl}": ${JSON.stringify(resolved?.response || resolved)}`);
+              }
+            }
+
+            const qs = `key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}`;
+            const [summaryData, ownedData, levelData, recentData] = await Promise.all([
+              fetchJson(`${base}/ISteamUser/GetPlayerSummaries/v2/?key=${encodeURIComponent(apiKey)}&steamids=${encodeURIComponent(steamId)}`),
+              fetchJson(`${base}/IPlayerService/GetOwnedGames/v1/?${qs}&include_played_free_games=1`),
+              fetchJson(`${base}/IPlayerService/GetSteamLevel/v1/?${qs}`),
+              fetchJson(`${base}/IPlayerService/GetRecentlyPlayedGames/v1/?${qs}`),
+            ]);
+
+            const player = summaryData?.response?.players?.[0];
+            if (!player) {
+              throw new Error(`No Steam player summary returned for steamId ${steamId}`);
+            }
+
+            const personaName = player.personaname || current.personaName;
+            const profileUrl = (player.profileurl || current.profileUrl || '').replace(/\/$/, '');
+            const memberSince = formatMemberSince(player.timecreated) || current.memberSince;
+
+            const rawGameCount = ownedData?.response?.game_count;
+            const gameCount = Number.isInteger(rawGameCount) && rawGameCount >= 0 ? rawGameCount : current.gameCount;
+
+            const rawLevel = levelData?.response?.player_level;
+            const level = Number.isInteger(rawLevel) && rawLevel >= 0 ? rawLevel : current.level;
+
+            const recentGames = Array.isArray(recentData?.response?.games) ? recentData.response.games : null;
+            let hoursPlayed2Weeks = current.hoursPlayed2Weeks;
+            let recentGame = current.recentGame ?? null;
+
+            if (recentGames !== null) {
+              const totalMinutes = recentGames.reduce((sum, g) => sum + (Number(g.playtime_2weeks) || 0), 0);
+              hoursPlayed2Weeks = Math.round((totalMinutes / 60) * 10) / 10;
+
+              if (recentGames.length > 0) {
+                const top = [...recentGames].sort((a, b) => (Number(b.playtime_2weeks) || 0) - (Number(a.playtime_2weeks) || 0))[0];
+                if (top?.appid && top?.name) {
+                  recentGame = {
+                    appId: Number(top.appid),
+                    name: String(top.name),
+                    hours2Weeks: Math.round(((Number(top.playtime_2weeks) || 0) / 60) * 10) / 10,
+                    hoursTotal: Math.round(((Number(top.playtime_forever) || 0) / 60) * 10) / 10,
+                    imageUrl: `https://cdn.cloudflare.steamstatic.com/steam/apps/${top.appid}/header.jpg`,
+                    iconUrl: top.img_icon_url
+                      ? `https://media.steampowered.com/steamcommunity/public/images/apps/${top.appid}/${top.img_icon_url}.jpg`
+                      : null,
+                    storeUrl: `https://store.steampowered.com/app/${top.appid}`,
+                  };
+                }
+              }
+            }
+
+            const next = {
+              steamId,
+              vanityUrl: current.vanityUrl || 'Purpanurp',
+              personaName,
+              profileUrl,
+              memberSince,
+              gameCount,
+              level,
+              hoursPlayed2Weeks,
+              recentGame,
+              updatedAt: current.updatedAt,
+            };
+
+            const changed =
+              next.steamId !== current.steamId ||
+              next.personaName !== current.personaName ||
+              next.profileUrl !== current.profileUrl ||
+              next.memberSince !== current.memberSince ||
+              next.gameCount !== current.gameCount ||
+              next.level !== current.level ||
+              next.hoursPlayed2Weeks !== current.hoursPlayed2Weeks ||
+              JSON.stringify(next.recentGame) !== JSON.stringify(current.recentGame ?? null) ||
+              !current.updatedAt;
+
+            if (!changed) {
+              console.log(`Steam stats unchanged (${personaName}, ${gameCount} games, lvl ${level ?? 'n/a'}); skipping update.`);
+              return;
+            }
+
+            next.updatedAt = new Date().toISOString();
+            fs.writeFileSync(filePath, JSON.stringify(next, null, 2) + '\n');
+            console.log(`Updated steam.json: ${personaName} • ${gameCount} games • Level ${level ?? 'n/a'} • recent=${recentGame?.name ?? 'n/a'}`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit updated stats
+        if: always()
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet gamerscore.json steam.json; then
+            echo "No stats changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          CHANGED=""
+          if ! git diff --quiet gamerscore.json; then
+            SCORE=$(node -p "JSON.parse(require('fs').readFileSync('gamerscore.json','utf8')).gamerscore.toLocaleString('en-US')")
+            git add gamerscore.json
+            CHANGED="Xbox ${SCORE}"
+          fi
+          if ! git diff --quiet steam.json; then
+            GAMES=$(node -p "JSON.parse(require('fs').readFileSync('steam.json','utf8')).gameCount ?? '?'")
+            git add steam.json
+            CHANGED="${CHANGED:+${CHANGED}, }Steam ${GAMES} games"
+          fi
+
+          git commit -m "chore: update gaming stats (${CHANGED})"
+          git push origin "HEAD:${TARGET_BRANCH}"
+
+      - name: Fail if either fetch step failed
+        if: steps.xbox.outcome == 'failure' || steps.steam.outcome == 'failure'
+        run: |
+          echo "::error::One or more stat fetches failed (xbox=${{ steps.xbox.outcome }}, steam=${{ steps.steam.outcome }})."
+          exit 1
