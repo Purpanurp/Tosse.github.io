@@ -1,0 +1,167 @@
+name: Update Steam Stats
+
+on:
+  schedule:
+    # Runs every hour (well within Steam Web API's 100k req/day quota)
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-steam:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch Steam profile from Web API
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ vars.STEAM_ID }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+
+          async function fetchJson(url) {
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!res.ok) {
+              const body = await res.text();
+              throw new Error(`Steam API request failed (${res.status}) for ${url.split('?')[0]}: ${body.slice(0, 200)}`);
+            }
+            return res.json();
+          }
+
+          function formatMemberSince(unixSeconds) {
+            if (!Number.isFinite(unixSeconds) || unixSeconds <= 0) return null;
+            return new Date(unixSeconds * 1000).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+              timeZone: 'UTC',
+            });
+          }
+
+          async function main() {
+            const apiKey = (process.env.STEAM_API_KEY || '').trim();
+            if (!apiKey) {
+              console.log('::notice::STEAM_API_KEY secret is not set yet; skipping Steam update.');
+              return;
+            }
+
+            const filePath = 'steam.json';
+            let current = {
+              steamId: null,
+              vanityUrl: 'Purpanurp',
+              personaName: 'Rain',
+              profileUrl: 'https://steamcommunity.com/id/Purpanurp',
+              memberSince: 'Nov 28, 2014',
+              gameCount: 59,
+              level: null,
+              hoursPlayed2Weeks: null,
+              updatedAt: null,
+            };
+            if (fs.existsSync(filePath)) {
+              current = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            }
+
+            const base = 'https://api.steampowered.com';
+            let steamId = (process.env.STEAM_ID || '').trim() || current.steamId;
+
+            if (!steamId) {
+              const vanity = encodeURIComponent(current.vanityUrl || 'Purpanurp');
+              const resolved = await fetchJson(`${base}/ISteamUser/ResolveVanityURL/v1/?key=${encodeURIComponent(apiKey)}&vanityurl=${vanity}`);
+              if (resolved?.response?.success === 1 && resolved?.response?.steamid) {
+                steamId = resolved.response.steamid;
+              } else {
+                throw new Error(`Could not resolve Steam vanity URL "${current.vanityUrl}": ${JSON.stringify(resolved?.response || resolved)}`);
+              }
+            }
+
+            const qs = `key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}`;
+            const [summaryData, ownedData, levelData, recentData] = await Promise.all([
+              fetchJson(`${base}/ISteamUser/GetPlayerSummaries/v2/?key=${encodeURIComponent(apiKey)}&steamids=${encodeURIComponent(steamId)}`),
+              fetchJson(`${base}/IPlayerService/GetOwnedGames/v1/?${qs}&include_played_free_games=1`),
+              fetchJson(`${base}/IPlayerService/GetSteamLevel/v1/?${qs}`),
+              fetchJson(`${base}/IPlayerService/GetRecentlyPlayedGames/v1/?${qs}`),
+            ]);
+
+            const player = summaryData?.response?.players?.[0];
+            if (!player) {
+              throw new Error(`No Steam player summary returned for steamId ${steamId}`);
+            }
+
+            const personaName = player.personaname || current.personaName;
+            const profileUrl = (player.profileurl || current.profileUrl || '').replace(/\/$/, '');
+            const memberSince = formatMemberSince(player.timecreated) || current.memberSince;
+
+            const rawGameCount = ownedData?.response?.game_count;
+            const gameCount = Number.isInteger(rawGameCount) && rawGameCount >= 0 ? rawGameCount : current.gameCount;
+
+            const rawLevel = levelData?.response?.player_level;
+            const level = Number.isInteger(rawLevel) && rawLevel >= 0 ? rawLevel : current.level;
+
+            const recentGames = Array.isArray(recentData?.response?.games) ? recentData.response.games : null;
+            let hoursPlayed2Weeks = current.hoursPlayed2Weeks;
+            if (recentGames !== null) {
+              const totalMinutes = recentGames.reduce((sum, g) => sum + (Number(g.playtime_2weeks) || 0), 0);
+              hoursPlayed2Weeks = Math.round((totalMinutes / 60) * 10) / 10;
+            }
+
+            const next = {
+              steamId,
+              vanityUrl: current.vanityUrl || 'Purpanurp',
+              personaName,
+              profileUrl,
+              memberSince,
+              gameCount,
+              level,
+              hoursPlayed2Weeks,
+              updatedAt: current.updatedAt,
+            };
+
+            const changed =
+              next.steamId !== current.steamId ||
+              next.personaName !== current.personaName ||
+              next.profileUrl !== current.profileUrl ||
+              next.memberSince !== current.memberSince ||
+              next.gameCount !== current.gameCount ||
+              next.level !== current.level ||
+              next.hoursPlayed2Weeks !== current.hoursPlayed2Weeks ||
+              !current.updatedAt;
+
+            if (!changed) {
+              console.log(`Steam stats unchanged (${personaName}, ${gameCount} games, lvl ${level ?? 'n/a'}); skipping update.`);
+              return;
+            }
+
+            next.updatedAt = new Date().toISOString();
+            fs.writeFileSync(filePath, JSON.stringify(next, null, 2) + '\n');
+            console.log(`Updated steam.json: ${personaName} • ${gameCount} games • Level ${level ?? 'n/a'} • ${hoursPlayed2Weeks ?? 'n/a'}h/2w`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit updated steam.json
+        run: |
+          if git diff --quiet steam.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add steam.json
+          GAMES=$(node -p "JSON.parse(require('fs').readFileSync('steam.json','utf8')).gameCount ?? '?'")
+          git commit -m "chore: update Steam stats (${GAMES} games)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -724,9 +724,9 @@
             "id": "c_steam",
             "platform": "steam",
             "name": "Rain",
-            "url": "https://steamcommunity.com/",
+            "url": "https://steamcommunity.com/id/Purpanurp",
             "sub": "Member since Nov 28, 2014",
-            "stats": "59 Games • 0 items • 296 items"
+            "stats": "59 Games"
           },
           {
             "id": "c_xbox",
@@ -734,7 +734,7 @@
             "name": "Purpanurp",
             "url": "https://play.xbox.com/user/Purpanurp",
             "sub": "Member since Feb 12, 2016",
-            "stats": "[G] 154,301"
+            "stats": "[G] 158,655"
           }
         ]
       },
@@ -808,6 +808,7 @@
     let activityIndex = 3;
     let activitySeconds = 588;
     let liveGamerscore = null;
+    let liveSteam = null;
 
     // Platform SVG Icons (crisp inline monochrome icons)
     function getPlatformIconSvg(platform, sizeClass = 'w-4 h-4') {
@@ -836,10 +837,10 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Formats connection subtitle/stats and turns [G] into a crisp Xbox Gamerscore badge
+    // Formats connection subtitle/stats and turns [G] into a filled Xbox Gamerscore badge with cutout G
     function formatConnectionMeta(str) {
       const escaped = escapeHtml(str || '');
-      const gamerscoreBadge = '<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-[#8f98a0] text-[9px] font-sans font-bold leading-none text-[#e5e5e5] mr-1 shrink-0" title="Gamerscore">G</span>';
+      const gamerscoreBadge = '<svg class="inline-block w-3.5 h-3.5 text-[#e5e5e5] mr-1 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><title>Gamerscore</title><path fill="currentColor" fill-rule="evenodd" d="M12 1A11 11 0 1 0 12 23A11 11 0 1 0 12 1ZM17.44 7.75A6.9 6.9 0 1 0 18.83 11.0L12.0 11.0L12.0 13.7L15.73 13.7A4.1 4.1 0 1 1 15.23 9.48Z"/></svg>';
       return escaped.replace(/\[G\]/gi, gamerscoreBadge);
     }
 
@@ -867,6 +868,62 @@
         }
       } catch (e) {
         // Fallback to the baked Gamerscore value when offline or opened via file://
+      }
+    }
+
+    function formatLiveSteamStats(data) {
+      const parts = [];
+      if (Number.isFinite(Number(data.gameCount)) && data.gameCount !== null) {
+        const count = Number(data.gameCount);
+        parts.push(`${count.toLocaleString('en-US')} ${count === 1 ? 'Game' : 'Games'}`);
+      }
+      if (Number.isFinite(Number(data.level)) && data.level !== null) {
+        parts.push(`Level ${Number(data.level)}`);
+      }
+      if (Number.isFinite(Number(data.hoursPlayed2Weeks)) && data.hoursPlayed2Weeks > 0) {
+        parts.push(`${data.hoursPlayed2Weeks}h past 2w`);
+      }
+      return parts.join(' • ');
+    }
+
+    function applyLiveSteam() {
+      if (!liveSteam) return;
+      const statsText = formatLiveSteamStats(liveSteam);
+      const tooltip = liveSteam.updatedAt
+        ? `Live Steam • Updated ${new Date(liveSteam.updatedAt).toLocaleString()}`
+        : 'Steam Profile';
+
+      document.querySelectorAll('[data-live-steam-link]').forEach(el => {
+        if (liveSteam.profileUrl) {
+          el.onclick = () => window.open(liveSteam.profileUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+      document.querySelectorAll('[data-live-steam-name]').forEach(el => {
+        if (liveSteam.personaName) el.textContent = liveSteam.personaName;
+      });
+      document.querySelectorAll('[data-live-steam-sub]').forEach(el => {
+        if (liveSteam.memberSince) el.textContent = `Member since ${liveSteam.memberSince}`;
+      });
+      document.querySelectorAll('[data-live-steam-stats]').forEach(el => {
+        if (statsText) {
+          el.innerHTML = formatConnectionMeta(statsText);
+          el.title = tooltip;
+        }
+      });
+    }
+
+    async function fetchLiveSteam() {
+      try {
+        const cacheKey = Math.floor(Date.now() / 60000);
+        const res = await fetch(`./steam.json?t=${cacheKey}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          liveSteam = data;
+          applyLiveSteam();
+        }
+      } catch (e) {
+        // Fallback to the baked Steam entry when offline or opened via file://
       }
     }
 
@@ -1255,20 +1312,21 @@
           const isLiveXboxScore =
             item.platform === 'xbox' &&
             (item.id === 'c_xbox' || (liveGamerscore && (item.name || '').toLowerCase() === String(liveGamerscore.gamertag || '').toLowerCase()));
+          const isLiveSteamProfile = item.platform === 'steam' && item.id === 'c_steam';
 
           return `
             <div class="group flex items-start justify-between gap-2 p-2.5 bg-[#0a0a0a] hover:bg-[#111111] border border-[#1a1a1a] hover:border-[#2e2e2e] rounded-[2px] transition">
-              <div ${actionAttr} class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <div ${actionAttr}${isLiveSteamProfile ? ' data-live-steam-link="true"' : ''} class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
                 <div class="w-7 h-7 rounded-[2px] bg-[#141414] border border-[#242424] flex items-center justify-center text-[#d4d4d4] shrink-0 mt-0.5">
                   ${getPlatformIconSvg(item.platform, 'w-3.5 h-3.5')}
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 text-xs font-medium text-white">
-                    <span class="truncate ${hasUrl ? 'underline decoration-[#444] underline-offset-2 group-hover:decoration-white' : ''}">${escapeHtml(item.name)}</span>
+                    <span${isLiveSteamProfile ? ' data-live-steam-name="true"' : ''} class="truncate ${hasUrl ? 'underline decoration-[#444] underline-offset-2 group-hover:decoration-white' : ''}">${escapeHtml(item.name)}</span>
                     ${hasUrl ? '<span class="text-[11px] text-steamGray group-hover:text-white leading-none">↗</span>' : ''}
                   </div>
-                  ${item.sub ? `<div class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">${formatConnectionMeta(item.sub)}</div>` : ''}
-                  ${(item.stats || isLiveXboxScore) ? `<div${isLiveXboxScore ? ' data-live-gamerscore="true"' : ''} class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">${formatConnectionMeta(item.stats || '')}</div>` : ''}
+                  ${(item.sub || isLiveSteamProfile) ? `<div${isLiveSteamProfile ? ' data-live-steam-sub="true"' : ''} class="text-[11px] text-steamGray mt-0.5 flex items-center flex-wrap">${formatConnectionMeta(item.sub || '')}</div>` : ''}
+                  ${(item.stats || isLiveXboxScore || isLiveSteamProfile) ? `<div${isLiveXboxScore ? ' data-live-gamerscore="true"' : ''}${isLiveSteamProfile ? ' data-live-steam-stats="true"' : ''} class="text-[10px] font-mono text-steamMuted mt-1 flex items-center flex-wrap">${formatConnectionMeta(item.stats || '')}</div>` : ''}
                 </div>
               </div>
               <div class="edit-only items-center gap-1 shrink-0">
@@ -1488,6 +1546,7 @@
         container.innerHTML = list.map((b, idx) => renderBlockHtml(col, idx, list.length, b)).join('');
       });
       applyLiveGamerscore();
+      applyLiveSteam();
     }
 
     // =========================================================================
@@ -2535,6 +2594,7 @@
       resizeBgCanvas();
       applyAllStateToUI();
       fetchLiveGamerscore();
+      fetchLiveSteam();
 
       window.addEventListener('resize', resizeBgCanvas);
 
