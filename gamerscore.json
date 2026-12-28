@@ -1,14 +1,14 @@
 {
   "gamertag": "Purpanurp",
-  "gamerscore": 158685,
+  "gamerscore": 158765,
   "recentGame": {
-    "titleId": "964818375",
-    "name": "Assassin's Creed Odyssey",
-    "imageUrl": "https://store-images.s-microsoft.com/image/apps.60169.71972716530068101.ccdcadf1-1d2a-49f2-9c37-0b0a27e5a53c.90ee9374-df3a-4c86-8948-858a5adf29b7",
-    "lastPlayedAt": "2026-12-28T14:19:28.1447166Z",
-    "currentGamerscore": 1090,
-    "totalGamerscore": 1850,
-    "progressPercentage": 58
+    "titleId": "728655825",
+    "name": "Plants vs. Zombies™ Garden Warfare 2",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.25500.68092588132505117.32378282-ea7e-40c4-a3a2-81703aa936d7.188e00bb-916b-4c65-9bb7-f1e5f2a829f9",
+    "lastPlayedAt": "2026-12-28T16:28:00.858875Z",
+    "currentGamerscore": 1100,
+    "totalGamerscore": 1250,
+    "progressPercentage": 88
   },
   "latestAchievement": {
     "name": "Diamonds to you!",
@@ -17,5 +17,5 @@
     "unlockedAt": "2026-12-26T18:05:26.5180000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsd9zpna1Th3XZ_OrIVbjc5HBNy2IloXS6_bB5TK_uNRYR5qcWzXGZOSaMAp2L6fgsPXjmSiwk4NKhhNLyMULFq4UwUa2r3PgeOwSi1Fjw86VQXHjX_Ex11TWYu_cJ.vL5vw--"
   },
-  "updatedAt": "2026-12-28T14:41:31.060Z"
+  "updatedAt": "2026-12-28T16:38:38.033Z"
 }
