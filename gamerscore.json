@@ -1,14 +1,14 @@
 {
   "gamertag": "Purpanurp",
-  "gamerscore": 158655,
+  "gamerscore": 158685,
   "recentGame": {
-    "titleId": "1810924247",
-    "name": "Minecraft for iOS",
-    "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=z951ykn43p4FqWbbFvR2Ec.8vbDhj8G2Xe7JngaTToBAInhxUS6pI0HjtmvshPyKM05UQvXk22lKdzvZxgqEGgMPubUGiwvJBpCak2ZCSTxVy7wqD..UTTClzWyLkZuAnUk5zpoWSri_5JkFY1kd9g--",
-    "lastPlayedAt": "2026-12-27T17:42:28.1525959Z",
-    "currentGamerscore": 2990,
-    "totalGamerscore": 2990,
-    "progressPercentage": 100
+    "titleId": "964818375",
+    "name": "Assassin's Creed Odyssey",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.60169.71972716530068101.ccdcadf1-1d2a-49f2-9c37-0b0a27e5a53c.90ee9374-df3a-4c86-8948-858a5adf29b7",
+    "lastPlayedAt": "2026-12-28T14:19:28.1447166Z",
+    "currentGamerscore": 1090,
+    "totalGamerscore": 1850,
+    "progressPercentage": 58
   },
   "latestAchievement": {
     "name": "Diamonds to you!",
@@ -17,5 +17,5 @@
     "unlockedAt": "2026-12-26T18:05:26.5180000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsd9zpna1Th3XZ_OrIVbjc5HBNy2IloXS6_bB5TK_uNRYR5qcWzXGZOSaMAp2L6fgsPXjmSiwk4NKhhNLyMULFq4UwUa2r3PgeOwSi1Fjw86VQXHjX_Ex11TWYu_cJ.vL5vw--"
   },
-  "updatedAt": "2026-12-27T18:22:48.743Z"
+  "updatedAt": "2026-12-28T14:41:31.060Z"
 }
