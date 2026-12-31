@@ -2,13 +2,13 @@
   "gamertag": "Purpanurp",
   "gamerscore": 158855,
   "recentGame": {
-    "titleId": "767263759",
-    "name": "Rock Band 4",
-    "imageUrl": "https://store-images.s-microsoft.com/image/apps.22622.67926546602337446.bf9ef273-8879-466b-99c4-393160b85a0a.38b1a540-ca6c-4f04-84e2-b645f69719a6",
-    "lastPlayedAt": "2026-12-31T04:22:26.6479481Z",
-    "currentGamerscore": 215,
-    "totalGamerscore": 1200,
-    "progressPercentage": 17
+    "titleId": "1414793176",
+    "name": "BioShock",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.28261.71651075223211151.75185e46-09e0-427b-89cd-8c958883a66d.2898e566-a2da-48a4-a180-405bbf2bac78",
+    "lastPlayedAt": "2026-12-31T13:38:38.1164276Z",
+    "currentGamerscore": 430,
+    "totalGamerscore": 1100,
+    "progressPercentage": 39
   },
   "latestAchievement": {
     "name": "Popularity Contest",
@@ -17,5 +17,5 @@
     "unlockedAt": "2026-12-31T05:22:34.4260000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsdwf_gUlFaewEs0sfBU0tEPaZXslLdunDCCQjWL8LH7euvinXEBiJnEXNEiAVakMr10DdIj3fH42T23Fit6.fM8gUVuStVwYyKfbzqdZbxUn3FQ0IVpboF9PBUKqTtiZ7DCYhmuyY4av6fGIjg860eio-"
   },
-  "updatedAt": "2026-12-31T05:41:24.680Z"
+  "updatedAt": "2026-12-31T13:49:11.554Z"
 }
