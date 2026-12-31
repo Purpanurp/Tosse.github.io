@@ -1,14 +1,14 @@
 {
   "gamertag": "Purpanurp",
-  "gamerscore": 158895,
+  "gamerscore": 158925,
   "recentGame": {
     "titleId": "1414793176",
     "name": "BioShock",
     "imageUrl": "https://store-images.s-microsoft.com/image/apps.28261.71651075223211151.75185e46-09e0-427b-89cd-8c958883a66d.2898e566-a2da-48a4-a180-405bbf2bac78",
     "lastPlayedAt": "2026-12-31T17:42:04.8081015Z",
-    "currentGamerscore": 470,
+    "currentGamerscore": 500,
     "totalGamerscore": 1100,
-    "progressPercentage": 42
+    "progressPercentage": 45
   },
   "latestAchievement": {
     "name": "Popularity Contest",
@@ -17,5 +17,5 @@
     "unlockedAt": "2026-12-31T05:22:34.4260000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsdwf_gUlFaewEs0sfBU0tEPaZXslLdunDCCQjWL8LH7euvinXEBiJnEXNEiAVakMr10DdIj3fH42T23Fit6.fM8gUVuStVwYyKfbzqdZbxUn3FQ0IVpboF9PBUKqTtiZ7DCYhmuyY4av6fGIjg860eio-"
   },
-  "updatedAt": "2026-12-31T18:30:15.634Z"
+  "updatedAt": "2026-12-31T19:32:08.678Z"
 }
