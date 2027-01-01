@@ -2,13 +2,13 @@
   "gamertag": "Purpanurp",
   "gamerscore": 159545,
   "recentGame": {
-    "titleId": "767263759",
-    "name": "Rock Band 4",
-    "imageUrl": "https://store-images.s-microsoft.com/image/apps.22622.67926546602337446.bf9ef273-8879-466b-99c4-393160b85a0a.38b1a540-ca6c-4f04-84e2-b645f69719a6",
-    "lastPlayedAt": "2026-12-31T22:02:23.9531203Z",
-    "currentGamerscore": 235,
-    "totalGamerscore": 1200,
-    "progressPercentage": 19
+    "titleId": "1278031123",
+    "name": "Resident Evil",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.34310.67692664087020494.db738e63-b6d5-4872-854d-74452f0cf9a7.be7084fd-1b57-4800-a9f4-e0d6a1efbd97",
+    "lastPlayedAt": "2026-12-31T23:59:41.4008036Z",
+    "currentGamerscore": 230,
+    "totalGamerscore": 1000,
+    "progressPercentage": 23
   },
   "latestAchievement": {
     "name": "Fast Learner",
@@ -17,5 +17,5 @@
     "unlockedAt": "2026-12-31T21:20:09.3200000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=27S1DHqE.cHkmFg4nspsd5V5R_ge.s30z0s3qiHMTy9ee4feATJqWOL58KIubk8KQSKLDF2ohgmQaOPeDdphxpST3UjEIUiLoZltCn.AkbY56PYsBlr8YKsBl1jx_m.LveJ7BKJdRuk_OxasVwEmAUlQzlVvXyDJ5.Ssizqlzq4-"
   },
-  "updatedAt": "2026-12-31T22:26:02.813Z"
+  "updatedAt": "2027-01-01T01:54:55.842Z"
 }
