@@ -150,77 +150,27 @@
     .accent-bg { background-color: var(--accent); }
     .accent-border { border-color: var(--accent); }
 
-    /* OG Resident Evil (1996) character-select per-letter shudder */
-    @keyframes re1Char1 {
+    /* OG Resident Evil (1996) character-select name shudder (whole word, slower) */
+    @keyframes re1Shudder {
       0%   { transform: translate(0, 0); }
-      12%  { transform: translate(-1px, 1px); }
-      25%  { transform: translate(0, -1px); }
-      38%  { transform: translate(-1px, 0); }
+      10%  { transform: translate(-1px, 1px); }
+      20%  { transform: translate(1px, -1px); }
+      30%  { transform: translate(-1px, 0); }
+      40%  { transform: translate(0, 1px); }
       50%  { transform: translate(1px, 1px); }
-      62%  { transform: translate(0, 0); }
-      75%  { transform: translate(1px, -1px); }
-      88%  { transform: translate(-1px, 1px); }
+      60%  { transform: translate(0, -1px); }
+      70%  { transform: translate(-1px, -1px); }
+      80%  { transform: translate(1px, 0); }
+      90%  { transform: translate(0, 0); }
       100% { transform: translate(0, 0); }
-    }
-    @keyframes re1Char2 {
-      0%   { transform: translate(0, 0); }
-      14%  { transform: translate(1px, 1px); }
-      28%  { transform: translate(-1px, -1px); }
-      42%  { transform: translate(1px, 0); }
-      56%  { transform: translate(0, 1px); }
-      70%  { transform: translate(-1px, 0); }
-      84%  { transform: translate(0, -1px); }
-      100% { transform: translate(0, 0); }
-    }
-    @keyframes re1Char3 {
-      0%   { transform: translate(0, 1px); }
-      13%  { transform: translate(1px, -1px); }
-      26%  { transform: translate(-1px, 0); }
-      39%  { transform: translate(0, 0); }
-      52%  { transform: translate(1px, 1px); }
-      65%  { transform: translate(-1px, 1px); }
-      78%  { transform: translate(0, -1px); }
-      91%  { transform: translate(1px, 0); }
-      100% { transform: translate(0, 1px); }
-    }
-    @keyframes re1Char4 {
-      0%   { transform: translate(1px, 0); }
-      15%  { transform: translate(-1px, -1px); }
-      30%  { transform: translate(0, 1px); }
-      45%  { transform: translate(-1px, 1px); }
-      60%  { transform: translate(1px, -1px); }
-      75%  { transform: translate(0, 0); }
-      90%  { transform: translate(1px, 1px); }
-      100% { transform: translate(1px, 0); }
-    }
-    @keyframes re1Char5 {
-      0%   { transform: translate(0, -1px); }
-      11%  { transform: translate(1px, 0); }
-      22%  { transform: translate(-1px, 1px); }
-      33%  { transform: translate(0, 0); }
-      44%  { transform: translate(1px, 1px); }
-      55%  { transform: translate(-1px, -1px); }
-      66%  { transform: translate(0, 1px); }
-      77%  { transform: translate(1px, -1px); }
-      88%  { transform: translate(-1px, 0); }
-      100% { transform: translate(0, -1px); }
     }
     .re1-shudder {
       display: inline-block;
-    }
-    .re1-char {
-      display: inline-block;
-      animation-timing-function: steps(1, end);
-      animation-iteration-count: infinite;
+      animation: re1Shudder 0.96s steps(1, end) infinite;
       will-change: transform;
     }
-    .re1-char:nth-child(5n+1) { animation-name: re1Char1; animation-duration: 0.61s; animation-delay: -0.09s; }
-    .re1-char:nth-child(5n+2) { animation-name: re1Char2; animation-duration: 0.79s; animation-delay: -0.31s; }
-    .re1-char:nth-child(5n+3) { animation-name: re1Char3; animation-duration: 0.67s; animation-delay: -0.17s; }
-    .re1-char:nth-child(5n+4) { animation-name: re1Char4; animation-duration: 0.83s; animation-delay: -0.43s; }
-    .re1-char:nth-child(5n+5) { animation-name: re1Char5; animation-duration: 0.71s; animation-delay: -0.23s; }
     @media (prefers-reduced-motion: reduce) {
-      .re1-char {
+      .re1-shudder {
         animation: none;
       }
     }
@@ -256,7 +206,7 @@
       <!-- Profile Identity & Bio -->
       <div class="flex-1 min-w-0 space-y-2">
         <div class="flex flex-wrap items-center gap-3">
-          <h1 id="headerUsername" aria-label="Tosse" class="re1-shudder text-2xl sm:text-[26px] font-normal tracking-tight text-white leading-none"><span class="re1-char" aria-hidden="true">T</span><span class="re1-char" aria-hidden="true">o</span><span class="re1-char" aria-hidden="true">s</span><span class="re1-char" aria-hidden="true">s</span><span class="re1-char" aria-hidden="true">e</span></h1>
+          <h1 id="headerUsername" class="re1-shudder text-2xl sm:text-[26px] font-normal tracking-tight text-white leading-none">Tosse</h1>
 
           <!-- Header Handle Pill (Multi-Platform) -->
           <button id="headerHandleBtn" type="button" onclick="handleHeaderPillClick()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#0b0b0b] hover:bg-[#151515] border border-[#222222] hover:border-[#383838] rounded-[2px] text-[11px] font-mono text-[#c9d1d9] transition cursor-pointer">
@@ -1250,7 +1200,7 @@
       document.body.classList.toggle('transparent-titles', !!s.transparentTitles);
 
       // Header text
-      renderHeaderUsername(p.username || 'Tosse');
+      document.getElementById('headerUsername').textContent = p.username || 'Tosse';
       document.getElementById('headerBio').textContent = p.bio || '';
 
       // Flag & Location
@@ -2478,30 +2428,13 @@
     }
 
     // =========================================================================
-    // PER-LETTER RE1 HEADER USERNAME RENDERER
-    // =========================================================================
-    function renderHeaderUsername(name) {
-      const el = document.getElementById('headerUsername');
-      const text = name || 'Tosse';
-      el.setAttribute('aria-label', text);
-      el.innerHTML = '';
-      for (const ch of text) {
-        const span = document.createElement('span');
-        span.className = 're1-char';
-        span.setAttribute('aria-hidden', 'true');
-        span.textContent = ch === ' ' ? '\u00a0' : ch;
-        el.appendChild(span);
-      }
-    }
-
-    // =========================================================================
     // WIRE UP DRAWER INPUT LISTENERS
     // =========================================================================
     function bindDrawerEvents() {
       document.getElementById('inputUsername').addEventListener('input', e => {
         appState.profile.username = e.target.value;
         saveState();
-        renderHeaderUsername(e.target.value || 'Tosse');
+        document.getElementById('headerUsername').textContent = e.target.value || 'Tosse';
       });
       document.getElementById('inputBio').addEventListener('input', e => {
         appState.profile.bio = e.target.value;
