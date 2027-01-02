@@ -2,13 +2,13 @@
   "gamertag": "Purpanurp",
   "gamerscore": 159655,
   "recentGame": {
-    "titleId": "1278031123",
-    "name": "Resident Evil",
-    "imageUrl": "https://store-images.s-microsoft.com/image/apps.34310.67692664087020494.db738e63-b6d5-4872-854d-74452f0cf9a7.be7084fd-1b57-4800-a9f4-e0d6a1efbd97",
-    "lastPlayedAt": "2027-01-01T12:12:23.2811065Z",
-    "currentGamerscore": 340,
-    "totalGamerscore": 1000,
-    "progressPercentage": 34
+    "titleId": "1144039928",
+    "name": "Halo: The Master Chief Collection",
+    "imageUrl": "https://store-images.s-microsoft.com/image/apps.25919.14011015795942652.ca67db1b-d21e-47e9-bbb4-5ece2ce3f774.c71a2431-5ef1-4c32-92fa-22cca6162053",
+    "lastPlayedAt": "2027-01-02T01:07:54.6374153Z",
+    "currentGamerscore": 1420,
+    "totalGamerscore": 7000,
+    "progressPercentage": 20
   },
   "latestAchievement": {
     "name": "The Nightmare Ends",
@@ -17,5 +17,5 @@
     "unlockedAt": "2027-01-01T15:43:08.4240000Z",
     "imageUrl": "https://images-eds-ssl.xboxlive.com/image?url=z951ykn43p4FqWbbFvR2Ec.8vbDhj8G2Xe7JngaTToCb4QlkDRC99ZEJJUlGOpwuHQO5Irv4R9nrqXI7Uxj6P6ieVv9mbMZJOmFHETA5ULVoSY0Fubt16e2fYio.FPWuguAryC0e5tobiHVpQgSQLgFrJ0PZYzjX7uetiRrktWiocpwzv3M57esfZ9F0cFis"
   },
-  "updatedAt": "2027-01-01T16:35:35.069Z"
+  "updatedAt": "2027-01-02T14:56:42.211Z"
 }
